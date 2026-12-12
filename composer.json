@@ -14,15 +14,15 @@
         "laravel/chisel": "^0.1.0",
         "laravel/fortify": "^1.45.0",
         "laravel/framework": "^13.17",
-        "laravel/pennant": "1.28",
-        "laravel/sanctum": "4.5",
+        "laravel/pennant": "^1.28",
+        "laravel/sanctum": "^4.5",
         "laravel/tinker": "^3.0",
         "livewire/blaze": "^1.0",
         "livewire/flux": "^2.13.1",
         "livewire/livewire": "^4.4.12"
     },
     "require-dev": {
-        "driftingly/rector-laravel": "2",
+        "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.24",
         "larastan/larastan": "^3.9",
         "laravel/boost": "^2.11",
@@ -35,7 +35,7 @@
         "pestphp/pest": "^5.4",
         "pestphp/pest-plugin-drift": "^5.0",
         "pestphp/pest-plugin-laravel": "^5.0",
-        "rector/rector": "2"
+        "rector/rector": "^2.8"
     },
     "autoload": {
         "psr-4": {
