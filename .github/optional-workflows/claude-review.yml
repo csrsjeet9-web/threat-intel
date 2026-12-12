@@ -1,0 +1,46 @@
+# OPTIONAL - NOT installed by default. Read before enabling.
+#
+# Runs Claude on each pull request to review it against CLAUDE.md and the linked SPEC.md.
+# COST: every run uses Claude usage. It needs one of these repository secrets:
+#   ANTHROPIC_API_KEY        - Anthropic API key, billed per token (paid), or
+#   CLAUDE_CODE_OAUTH_TOKEN  - from `claude setup-token`, counts against your Claude plan's usage limits.
+# Only enable it if you have decided to spend that. To enable: copy this file to
+# .github/workflows/claude-review.yml, add ONE of the secrets, and uncomment the matching line.
+# Not hardened against prompt injection: it only runs for PRs from this repository
+# (not forks), and only users with write access can trigger Claude.
+name: claude-review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: anthropics/claude-code-action@8d70a0dd265122bd65b8e09d3d959e65373ae2a1 # v1.0.260
+        with:
+          # anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: "--max-turns 8"
+          prompt: |
+            Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }}.
+            1. Find the spec the PR description links (specs/NNN-slug/SPEC.md). For every acceptance
+               criterion, check it is implemented and proven by a test that would fail without the code.
+            2. Check the diff for Laravel security issues: missing policies or IDOR, mass assignment,
+               raw SQL with interpolation, unescaped Blade output ({!! !!}), Livewire public properties that need #[Locked] or authorization in actions, env() outside config, unsafe uploads.
+            3. Report only correctness and security gaps with file:line. Skip style; CI runs Pint and PHPStan.
+            Post one summary comment on the PR.

@@ -1,0 +1,28 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://your-domain.example/vex/CVE-YYYY-NNNN",
+  "author": "<team or person> <security@your-domain.example>",
+  "role": "Document Creator",
+  "timestamp": "2026-01-01T00:00:00Z",
+  "version": 1,
+  "tooling": "hand-written from security/vex/TEMPLATE.openvex.json",
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-YYYY-NNNN",
+        "aliases": ["GHSA-xxxx-xxxx-xxxx"]
+      },
+      "products": [
+        {
+          "@id": "pkg:composer/OWNER/REPO@1.0.0",
+          "subcomponents": [
+            { "@id": "pkg:composer/vendor/package@1.2.3" }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "<Why the vulnerable function is never called by this app; who checked it; review date YYYY-MM-DD.>"
+    }
+  ]
+}

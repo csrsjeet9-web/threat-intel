@@ -24,7 +24,7 @@ yarn-error.log
 /.zed
 /.agents
 /.amp
-/.claude
+# /.claude   (claude-kit: committed on purpose)
 /.codex
 /.cursor
 /.factory
@@ -32,9 +32,19 @@ yarn-error.log
 /.junie
 /.kiro
 /.pi
-/.mcp.json
+# /.mcp.json   (claude-kit: committed on purpose)
 /AGENTS.md
-/CLAUDE.md
+# /CLAUDE.md   (claude-kit: committed on purpose)
 /boost.json
 /opencode.json
 /opencode.jsonc
+.kit-state/
+.claude/settings.local.json
+CLAUDE.local.md
+*.kit-backup
+/sbom/
+/tests/Browser/Screenshots
+/tests/Browser/Traces
+/playwright-report/
+/test-results/
+/.21st/

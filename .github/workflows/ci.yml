@@ -1,0 +1,86 @@
+# claude-kit CI gate: the same checks as the local Stop hook, plus audit, Rector, front-end build
+# and coverage. Runs on GitHub-hosted runners; free for public repos and within the free minutes
+# of private repos. No API keys or paid services are used. Security scanning is in security.yml.
+# Actions are pinned to full commit SHAs (comment = tag); Dependabot keeps them current.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3, intl
+          coverage: pcov
+          tools: composer:v2
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: ${{ hashFiles('package.json') != '' }}
+        with:
+          node-version: '22'
+
+      - name: Cache Composer packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.composer/cache
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Security advisories
+        # Fails on known vulnerabilities. Abandoned packages are reported, not failed:
+        # rector-laravel 2.7 depends on an abandoned symplify package (see docs/VERIFIED.md).
+        run: composer audit --locked --abandoned=report
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Front-end build (Blade/Livewire feature tests need the Vite manifest)
+        if: ${{ hashFiles('package.json') != '' }}
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+          if jq -e '.scripts["types:check"]' package.json >/dev/null; then npm run types:check; fi
+          npm run build
+
+      - name: Formatting (Pint)
+        run: vendor/bin/pint --test
+
+      - name: Static analysis (PHPStan + Larastan)
+        run: vendor/bin/phpstan analyse --no-progress --error-format=github
+
+      - name: Rector (pending refactors)
+        run: vendor/bin/rector process --dry-run --no-progress-bar
+
+      - name: No env() outside config/
+        run: |
+          if grep -rnE '(^|[^>:A-Za-z_])env\(' app routes resources/views 2>/dev/null; then
+            echo "::error::env() must only be called inside config/*.php"; exit 1
+          fi
+
+      - name: Tests (Pest) with coverage
+        run: vendor/bin/pest --coverage --min=80

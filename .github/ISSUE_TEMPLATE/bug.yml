@@ -1,0 +1,22 @@
+name: Bug report
+description: Something does not work as specified
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: Steps, URL, user role. No passwords, keys or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: Link the spec and AC if one covers it (specs/NNN-slug/SPEC.md AC-n).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit

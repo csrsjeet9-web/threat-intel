@@ -1,0 +1,11 @@
+# claude-kit: replace OWNER with your GitHub username (or @org/team). Prompt G4 does this.
+# With a single developer this documents ownership; it starts to bite once the ruleset sets
+# require_code_owner_review and a second reviewer exists.
+*                      @OWNER
+/.github/              @OWNER
+/.claude/              @OWNER
+/CLAUDE.md             @OWNER
+/config/               @OWNER
+/database/migrations/  @OWNER
+/docs/risk/            @OWNER
+/SECURITY.md           @OWNER

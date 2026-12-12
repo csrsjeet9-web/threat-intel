@@ -1,0 +1,64 @@
+# Machine-readable risk register. Read by .github/scripts/risk-gate.py in CI.
+# Rules the gate enforces (see docs/risk/RISK-REGISTER.md section 1):
+#   - an entry with status open|treating and score >= appetite needs accepted_by + accepted_until
+#   - accepted_until in the past fails; review_by in the past fails (for any non-closed entry)
+#   - score must equal likelihood * impact
+# Dates are YYYY-MM-DD. Status: open | treating | treated | accepted | closed.
+# Treatment: avoid | reduce | transfer | accept.
+# The 2099-01-01 dates below are placeholders so a fresh install passes the gate: replace them
+# with real dates at stage 0 (the gate prints a warning while any placeholder date remains).
+version: 1
+plan:
+  appetite: 12            # scores at or above this must be treated or accepted
+  max_acceptance_days: 90 # for scores of 15 and more
+  acceptor: "<name or role>"
+risks:
+  - id: R-1
+    title: Laravel tables reachable through the Supabase Data API
+    type: security        # security | privacy | project | quality | continuity | supplier | ai
+    source: design        # brief | spec | design | threat-model | review | cve | incident | supplier
+    links: [T-2]
+    likelihood: 3
+    impact: 5
+    score: 15
+    treatment: reduce
+    owner: "<name>"
+    due: "2099-01-01"
+    status: treating
+    review_by: "2099-01-01"
+    residual: 3
+    accepted_by: "<name>"         # remove once treated; needed while open at score >= appetite
+    accepted_until: "2099-01-01"
+    notes: Data API off, schema laravel, default grants revoked (rules/supabase.md, prompt SB2).
+  - id: R-2
+    title: Free Supabase plan has no automatic backups
+    type: continuity
+    source: brief
+    links: [docs/ops/CONTINUITY.md]
+    likelihood: 3
+    impact: 4
+    score: 12
+    treatment: reduce
+    owner: "<name>"
+    due: "2099-01-01"
+    status: treating
+    review_by: "2099-01-01"
+    residual: 4
+    accepted_by: "<name>"
+    accepted_until: "2099-01-01"
+    notes: Weekly supabase db dump to off-site storage plus a restore test (CONTINUITY.md).
+  - id: R-3
+    title: AI-generated code invents APIs or packages
+    type: ai
+    source: brief
+    links: [docs/ai/AI-USE-POLICY.md]
+    likelihood: 3
+    impact: 3
+    score: 9
+    treatment: reduce
+    owner: "<name>"
+    due: ""
+    status: treated
+    review_by: "2099-01-01"
+    residual: 3
+    notes: Boost search-docs, PHPStan level 8, composer/npm installs always ask.

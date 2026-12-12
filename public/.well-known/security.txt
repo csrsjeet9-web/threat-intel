@@ -1,0 +1,9 @@
+# RFC 9116 security.txt. Installed as public/.well-known/security.txt.
+# Replace every example value. Expires must be in the future and less than a year away;
+# CI (security.yml, docs-lint) fails once a real date has passed. Renew it with each release.
+Contact: https://github.com/OWNER/REPO/security/advisories/new
+Contact: mailto:security@your-domain.example
+Expires: 2099-01-01T00:00:00Z
+Policy: https://github.com/OWNER/REPO/blob/main/SECURITY.md
+Preferred-Languages: en, ms
+Canonical: https://your-domain.example/.well-known/security.txt
