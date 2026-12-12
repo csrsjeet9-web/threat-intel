@@ -13,4 +13,6 @@ parameters:
         - app/
         - routes/
         - database/
+        - tests/Support/Admin
+        - tests/Support/Abac
     tmpDir: storage/framework/cache/phpstan
