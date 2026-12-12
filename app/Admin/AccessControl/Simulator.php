@@ -25,15 +25,15 @@ use InvalidArgumentException;
  * applicable policy with whether its condition matched, plus the ACL entries.
  * The decision shown is the engine's own, never a re-implementation.
  */
-final class Simulator
+final readonly class Simulator
 {
     public function __construct(
-        private readonly PolicyDecisionPoint $pdp,
-        private readonly PolicyRepository $policies,
-        private readonly EnvironmentResolver $environment,
-        private readonly ConditionEvaluator $evaluator,
-        private readonly AccessControl $access,
-        private readonly Config $config,
+        private PolicyDecisionPoint $pdp,
+        private PolicyRepository $policies,
+        private EnvironmentResolver $environment,
+        private ConditionEvaluator $evaluator,
+        private AccessControl $access,
+        private Config $config,
     ) {}
 
     /**

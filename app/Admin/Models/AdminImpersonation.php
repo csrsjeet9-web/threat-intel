@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Admin\Models;
 
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -21,12 +24,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $end_reason
  * @property string|null $ip
  */
+#[Guarded(['*'])]
+#[Table(name: 'admin_impersonations')]
 class AdminImpersonation extends Model
 {
-    protected $table = 'admin_impersonations';
-
-    protected $guarded = ['*'];
-
     /**
      * @return array<string, string>
      */
@@ -38,7 +39,8 @@ class AdminImpersonation extends Model
     /**
      * @param  Builder<AdminImpersonation>  $query
      */
-    public function scopeActive(Builder $query): void
+    #[Scope]
+    protected function active(Builder $query): void
     {
         $query->whereNull('ended_at')->where('expires_at', '>', now());
     }

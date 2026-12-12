@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Authorization\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
 
@@ -23,13 +25,11 @@ use LogicException;
  * @property string|null $reason
  * @property string|null $ip
  */
+#[Fillable(['actor_id', 'tenant_id', 'event', 'target_type', 'target_id', 'before', 'after', 'reason', 'ip'])]
+#[Table(name: 'access_audit_logs')]
 class AccessAuditLog extends Model
 {
     public const UPDATED_AT = null;
-
-    protected $table = 'access_audit_logs';
-
-    protected $fillable = ['actor_id', 'tenant_id', 'event', 'target_type', 'target_id', 'before', 'after', 'reason', 'ip'];
 
     /**
      * @return array<string, string>

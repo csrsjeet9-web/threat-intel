@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Admin\Console;
 
 use App\Admin\Monitoring\SystemInfo;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
@@ -14,18 +16,16 @@ use Illuminate\Support\Facades\File;
  *   php artisan admin-panel:backup-status --record --failed --message="pg_dump exit 1"
  * Without --record it prints the current status (exit 1 when missing, failed or stale).
  */
-final class BackupStatusCommand extends Command
-{
-    protected $signature = 'admin-panel:backup-status
+#[Description('Record or show the status of the weekly database backup')]
+#[Signature('admin-panel:backup-status
         {--record : Record the result of a backup run}
         {--ok : The run succeeded}
         {--failed : The run failed}
         {--file= : Name of the dump (no secrets, no full URLs)}
         {--size= : Size, e.g. 48M}
-        {--message= : Short note}';
-
-    protected $description = 'Record or show the status of the weekly database backup';
-
+        {--message= : Short note}')]
+final class BackupStatusCommand extends Command
+{
     public function handle(SystemInfo $info): int
     {
         if ($this->option('record')) {

@@ -14,9 +14,9 @@ use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
  * In the app's "web" group: ends an impersonation that expired, was revoked or
  * whose admin signed out of the panel, and makes sure the banner is shown.
  */
-final class HandleImpersonation
+final readonly class HandleImpersonation
 {
-    public function __construct(private readonly Impersonation $impersonation) {}
+    public function __construct(private Impersonation $impersonation) {}
 
     public function handle(Request $request, Closure $next): SymfonyResponse
     {

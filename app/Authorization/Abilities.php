@@ -15,9 +15,9 @@ use App\Authorization\Contracts\ProtectedResource;
  *   'can' => $abilities->for($user, $document, ['update', 'delete', 'share'])
  *   'documents' => $docs->map(fn ($d) => [...$d->only('id', 'title'), 'can' => $map[$d->id]])
  */
-final class Abilities
+final readonly class Abilities
 {
-    public function __construct(private readonly PolicyDecisionPoint $pdp) {}
+    public function __construct(private PolicyDecisionPoint $pdp) {}
 
     /**
      * @param  list<string>  $actions

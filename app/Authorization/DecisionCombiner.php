@@ -20,9 +20,9 @@ use DateTimeInterface;
  *
  * The tenant guard runs before this, in PolicyDecisionPoint.
  */
-final class DecisionCombiner
+final readonly class DecisionCombiner
 {
-    public function __construct(private readonly ConditionEvaluator $evaluator) {}
+    public function __construct(private ConditionEvaluator $evaluator) {}
 
     /**
      * @param  array<string, mixed>  $context  subject, resource, env, action

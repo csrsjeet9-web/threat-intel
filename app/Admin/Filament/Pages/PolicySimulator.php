@@ -9,6 +9,7 @@ use App\Admin\Authorization\AdminGate;
 use App\Admin\Filament\Concerns\AdminPageAccess;
 use App\Authorization\Conditions\ConditionEvaluator;
 use App\Authorization\Contracts\AccessSubject;
+use App\Models\User;
 use BackedEnum;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
@@ -80,7 +81,7 @@ class PolicySimulator extends Page
         $this->error = null;
         $this->result = null;
         /** @var class-string<Model> $model */
-        $model = config('admin-panel.user_model', 'App\\Models\\User');
+        $model = config('admin-panel.user_model', User::class);
         $subject = $model::query()->find($state['subject_id'] ?? null);
         $gate = app(AdminGate::class);
         $admin = $gate->admin();
@@ -121,7 +122,7 @@ class PolicySimulator extends Page
     private function users(string $search): array
     {
         /** @var class-string<Model> $model */
-        $model = config('admin-panel.user_model', 'App\\Models\\User');
+        $model = config('admin-panel.user_model', User::class);
         $gate = app(AdminGate::class);
         $admin = $gate->admin();
 
@@ -137,7 +138,7 @@ class PolicySimulator extends Page
     private function userLabel(mixed $id): ?string
     {
         /** @var class-string<Model> $model */
-        $model = config('admin-panel.user_model', 'App\\Models\\User');
+        $model = config('admin-panel.user_model', User::class);
         $email = is_scalar($id) ? $model::query()->whereKey($id)->value('email') : null;
 
         return is_string($email) ? $email : null;

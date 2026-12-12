@@ -63,7 +63,7 @@ class EditUser extends EditRecord
             }
             if (array_key_exists('roles', $data) && $gate->allows($admin, 'users.attributes', $record)) {
                 $attributes = [
-                    'roles' => array_values(array_map('strval', (array) ($data['roles'] ?? []))),
+                    'roles' => array_values(array_map(strval(...), (array) ($data['roles'] ?? []))),
                     'department' => isset($data['department']) && $data['department'] !== '' ? (string) $data['department'] : null,
                     'clearance' => (int) ($data['clearance'] ?? 0),
                 ];

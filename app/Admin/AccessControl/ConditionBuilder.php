@@ -14,9 +14,9 @@ namespace App\Admin\AccessControl;
  */
 final class ConditionBuilder
 {
-    public const OPERATORS = ['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'not_in', 'contains', 'exists'];
+    public const array OPERATORS = ['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'not_in', 'contains', 'exists'];
 
-    public const KINDS = ['string', 'number', 'bool', 'null', 'list', 'attr'];
+    public const array KINDS = ['string', 'number', 'bool', 'null', 'list', 'attr'];
 
     /**
      * @param  list<array<string, mixed>>  $clauses
@@ -119,7 +119,7 @@ final class ConditionBuilder
             'attr' => ['attr' => $string],
             'list' => array_values(array_map(
                 fn (string $v): int|float|string => is_numeric($v) ? $v + 0 : $v,
-                array_filter(array_map('trim', explode(',', $string)), fn (string $v): bool => $v !== ''),
+                array_filter(array_map(trim(...), explode(',', $string)), fn (string $v): bool => $v !== ''),
             )),
             default => $string,
         };

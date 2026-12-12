@@ -15,13 +15,13 @@ use Symfony\Component\HttpFoundation\Response;
  * Panel middleware: signs the admin out after the idle timeout from the
  * security settings (ASVS session timeouts) and ends any impersonation.
  */
-final class AdminSessionTimeout
+final readonly class AdminSessionTimeout
 {
-    public const KEY = 'admin_panel.last_seen';
+    public const string KEY = 'admin_panel.last_seen';
 
     public function __construct(
-        private readonly SettingsRepository $settings,
-        private readonly Impersonation $impersonation,
+        private SettingsRepository $settings,
+        private Impersonation $impersonation,
     ) {}
 
     public function handle(Request $request, Closure $next): Response

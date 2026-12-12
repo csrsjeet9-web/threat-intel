@@ -32,14 +32,14 @@ use LogicException;
  * The ACL deny is placed before policy-deny in the PDP; in SQL both are
  * conjunctive filters, so the order does not change the result.
  */
-final class AccessQueryFilter
+final readonly class AccessQueryFilter
 {
     public function __construct(
-        private readonly PolicyRepository $policies,
-        private readonly QueryConditionCompiler $compiler,
-        private readonly EnvironmentResolver $environment,
-        private readonly Permissions $permissions,
-        private readonly Config $config,
+        private PolicyRepository $policies,
+        private QueryConditionCompiler $compiler,
+        private EnvironmentResolver $environment,
+        private Permissions $permissions,
+        private Config $config,
     ) {}
 
     /**

@@ -19,11 +19,11 @@ use Illuminate\Support\Facades\DB;
  * Writes to ABAC models (AccessPolicy, AccessGroup, AccessControlEntry) audit
  * themselves; wrap them in within() so the actor and reason are recorded.
  */
-final class AdminAudit
+final readonly class AdminAudit
 {
-    public const MIN_REASON = 5;
+    public const int MIN_REASON = 5;
 
-    public function __construct(private readonly AuditTrail $trail) {}
+    public function __construct(private AuditTrail $trail) {}
 
     /**
      * @template T

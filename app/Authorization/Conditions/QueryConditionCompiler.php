@@ -26,9 +26,9 @@ use Illuminate\Database\Query\Builder;
  */
 final class QueryConditionCompiler
 {
-    private const SQL_OPERATORS = ['gt' => '>', 'gte' => '>=', 'lt' => '<', 'lte' => '<='];
+    private const array SQL_OPERATORS = ['gt' => '>', 'gte' => '>=', 'lt' => '<', 'lte' => '<='];
 
-    private const FLIPPED = ['gt' => 'lt', 'gte' => 'lte', 'lt' => 'gt', 'lte' => 'gte'];
+    private const array FLIPPED = ['gt' => 'lt', 'gte' => 'lte', 'lt' => 'gt', 'lte' => 'gte'];
 
     private string $policy = '';
 

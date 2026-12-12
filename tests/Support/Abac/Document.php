@@ -6,6 +6,8 @@ namespace Tests\Support\Abac;
 
 use App\Authorization\Concerns\HasAccessControl;
 use App\Authorization\Contracts\ProtectedResource;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -20,14 +22,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $department
  * @property int $clearance_required
  */
+#[Fillable(['title', 'classification', 'status', 'department', 'clearance_required'])]
+#[Table(name: 'abac_test_documents')]
 class Document extends Model implements ProtectedResource
 {
     use HasAccessControl;
-
-    protected $table = 'abac_test_documents';
-
-    // owner_id and tenant_id are set by trusted code only (never mass-assigned from a request).
-    protected $fillable = ['title', 'classification', 'status', 'department', 'clearance_required'];
 
     public function accessResourceType(): string
     {

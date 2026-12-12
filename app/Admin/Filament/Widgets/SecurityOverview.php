@@ -7,6 +7,7 @@ namespace App\Admin\Filament\Widgets;
 use App\Admin\Authorization\AdminGate;
 use App\Admin\Models\AdminImpersonation;
 use App\Admin\Models\SecurityEvent;
+use App\Models\User;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Database\Eloquent\Model;
@@ -25,7 +26,7 @@ class SecurityOverview extends StatsOverviewWidget
     protected function getStats(): array
     {
         /** @var class-string<Model> $model */
-        $model = config('admin-panel.user_model', 'App\\Models\\User');
+        $model = config('admin-panel.user_model', User::class);
         $failed = SecurityEvent::query()->where('type', SecurityEvent::LOGIN_FAILED)->where('created_at', '>=', now()->subDay())->count();
         $lockouts = SecurityEvent::query()->where('type', SecurityEvent::LOCKOUT)->where('created_at', '>=', now()->subDay())->count();
 

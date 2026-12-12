@@ -105,7 +105,7 @@ class Settings extends Page
                 $values = $state[$name];
                 $clear = array_keys(array_filter((array) ($values['__clear'] ?? [])));
                 unset($values['__clear']);
-                $settings->save($admin, $reason, $name, $values, array_map('strval', $clear));
+                $settings->save($admin, $reason, $name, $values, array_map(strval(...), $clear));
             }
         } catch (AccessControlException|AuthorizationException $e) {
             Notification::make()->danger()->title('Not saved')->body($e->getMessage())->send();

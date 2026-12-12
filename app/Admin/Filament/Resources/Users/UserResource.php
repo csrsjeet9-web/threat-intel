@@ -15,6 +15,7 @@ use App\Admin\Filament\Resources\Users\Pages\ListUsers;
 use App\Admin\Filament\Resources\Users\RelationManagers\SessionsRelationManager;
 use App\Admin\Filament\Resources\Users\RelationManagers\TokensRelationManager;
 use App\Authorization\Models\AccessGroup;
+use App\Models\User;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -57,7 +58,7 @@ class UserResource extends Resource
     public static function getModel(): string
     {
         /** @var class-string<Model> $model */
-        $model = config('admin-panel.user_model', 'App\\Models\\User');
+        $model = config('admin-panel.user_model', User::class);
 
         return $model;
     }

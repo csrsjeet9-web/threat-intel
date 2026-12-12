@@ -14,9 +14,9 @@ use Illuminate\Support\Facades\Log;
  * Sampling: abac.audit.decisions.sample_allow / sample_deny (0.0 .. 1.0).
  * Denials on sensitive resources are always written when always_log_sensitive_denies is on.
  */
-final class DecisionLogger
+final readonly class DecisionLogger
 {
-    public function __construct(private readonly Config $config) {}
+    public function __construct(private Config $config) {}
 
     public function log(
         Decision $decision,

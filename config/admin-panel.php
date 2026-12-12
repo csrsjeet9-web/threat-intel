@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+
 /*
 |--------------------------------------------------------------------------
 | Admin panel (claude-kit module admin-panel)
@@ -21,7 +23,7 @@ return [
     // The user-facing guard: impersonation logs into this one.
     'app_guard' => 'web',
 
-    'user_model' => env('ADMIN_PANEL_USER_MODEL', 'App\\Models\\User'),
+    'user_model' => env('ADMIN_PANEL_USER_MODEL', User::class),
 
     // Filament app (TOTP) and email-code MFA. Required for every panel user.
     'mfa' => [

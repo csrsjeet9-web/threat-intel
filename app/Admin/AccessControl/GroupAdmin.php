@@ -19,13 +19,13 @@ use Illuminate\Database\Eloquent\Model;
  * the tenant rule and the privileged-role rule (only a super-admin changes
  * who holds an admin role, so nobody can promote themselves).
  */
-final class GroupAdmin
+final readonly class GroupAdmin
 {
     public function __construct(
-        private readonly AdminGate $gate,
-        private readonly AdminAudit $audit,
-        private readonly AccessControl $access,
-        private readonly Config $config,
+        private AdminGate $gate,
+        private AdminAudit $audit,
+        private AccessControl $access,
+        private Config $config,
     ) {}
 
     /**

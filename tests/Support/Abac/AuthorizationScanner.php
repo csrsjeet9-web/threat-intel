@@ -25,7 +25,7 @@ use ReflectionNamedType;
  */
 final class AuthorizationScanner
 {
-    private const CALLS = '/(->|::)\s*(authorize|authorizeResource|can|cannot|canAny|whereAccessible)\s*\(|Gate::(authorize|allows|denies|check|inspect|any|none)\s*\(/';
+    private const string CALLS = '/(->|::)\s*(authorize|authorizeResource|can|cannot|canAny|whereAccessible)\s*\(|Gate::(authorize|allows|denies|check|inspect|any|none)\s*\(/';
 
     /**
      * @param  iterable<Route>  $routes

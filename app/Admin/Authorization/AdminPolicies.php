@@ -22,12 +22,12 @@ namespace App\Admin\Authorization;
 final class AdminPolicies
 {
     /** Account actions that change or take over the target account. */
-    public const ACCOUNT_WRITE_ACTIONS = [
+    public const array ACCOUNT_WRITE_ACTIONS = [
         'users.update', 'users.attributes', 'users.suspend', 'users.unlock', 'users.password-reset',
         'users.mfa-reset', 'users.sessions', 'users.impersonate', 'users.tokens',
     ];
 
-    public const SELF_SERVICE_DENIED = ['users.attributes', 'users.suspend', 'users.impersonate', 'users.mfa-reset'];
+    public const array SELF_SERVICE_DENIED = ['users.attributes', 'users.suspend', 'users.impersonate', 'users.mfa-reset'];
 
     /**
      * @param  array<string, mixed>  $config  config('admin-panel')

@@ -12,6 +12,7 @@ use App\Admin\Settings\SettingsRepository;
 use App\Authorization\AuditTrail;
 use App\Authorization\Contracts\AccessSubject;
 use App\Authorization\Exceptions\AccessControlException;
+use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\SessionGuard;
 use Illuminate\Contracts\Auth\Factory as AuthFactory;
@@ -33,17 +34,17 @@ use LogicException;
  * - Start and end are audited; HandleImpersonation ends it on expiry, when the
  *   admin signs out of the panel, or when the row is revoked (e.g. suspension).
  */
-final class Impersonation
+final readonly class Impersonation
 {
-    public const SESSION_KEY = 'admin_panel.impersonation';
+    public const string SESSION_KEY = 'admin_panel.impersonation';
 
     public function __construct(
-        private readonly AdminGate $gate,
-        private readonly AdminAudit $audit,
-        private readonly AuditTrail $trail,
-        private readonly AuthFactory $auth,
-        private readonly Config $config,
-        private readonly SettingsRepository $settings,
+        private AdminGate $gate,
+        private AdminAudit $audit,
+        private AuditTrail $trail,
+        private AuthFactory $auth,
+        private Config $config,
+        private SettingsRepository $settings,
     ) {}
 
     public function start(AccessSubject $admin, Model&AdminManageable $target, string $reason, int $minutes, Session $session): AdminImpersonation
@@ -188,7 +189,7 @@ final class Impersonation
     private function findUser(string $id): ?AccessSubject
     {
         /** @var class-string<Model> $model */
-        $model = $this->config->get('admin-panel.user_model', 'App\\Models\\User');
+        $model = $this->config->get('admin-panel.user_model', User::class);
         $user = $model::query()->find($id);
 
         return $user instanceof AccessSubject ? $user : null;

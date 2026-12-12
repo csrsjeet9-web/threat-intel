@@ -22,13 +22,13 @@ use Throwable;
  * percent-encoded, so a value can never inject markup, attributes or a scheme.
  * Subject and text versions get the plain value with control characters removed.
  */
-final class TemplateRenderer
+final readonly class TemplateRenderer
 {
-    public const PLACEHOLDER = '/\{\{\s*([a-z][a-z0-9_]{0,63})\s*\}\}/';
+    public const string PLACEHOLDER = '/\{\{\s*([a-z][a-z0-9_]{0,63})\s*\}\}/';
 
-    public const MAX_BODY = 20000;
+    public const int MAX_BODY = 20000;
 
-    public function __construct(private readonly Config $config) {}
+    public function __construct(private Config $config) {}
 
     /**
      * @return array<string, array<string, mixed>>

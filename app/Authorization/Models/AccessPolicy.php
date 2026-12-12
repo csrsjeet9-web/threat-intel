@@ -9,6 +9,8 @@ use App\Authorization\Conditions\ConditionValidator;
 use App\Authorization\Exceptions\InvalidCondition;
 use App\Authorization\PolicyDecisionPoint;
 use App\Authorization\PolicyRepository;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -31,15 +33,13 @@ use Illuminate\Database\Eloquent\Model;
  * @property int|string|null $tenant_id
  * @property string|null $updated_by
  */
+#[Fillable([
+    'key', 'description', 'effect', 'actions', 'resource_type', 'condition',
+    'priority', 'enabled', 'tenant_id',
+])]
+#[Table(name: 'access_policies')]
 class AccessPolicy extends Model
 {
-    protected $table = 'access_policies';
-
-    protected $fillable = [
-        'key', 'description', 'effect', 'actions', 'resource_type', 'condition',
-        'priority', 'enabled', 'tenant_id',
-    ];
-
     protected $attributes = [
         'resource_type' => '*',
         'priority' => 0,

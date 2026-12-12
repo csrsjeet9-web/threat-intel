@@ -9,6 +9,8 @@ use App\Authorization\Effect;
 use App\Authorization\Models\AccessPolicy;
 use App\Authorization\Permissions;
 use App\Authorization\PolicyRepository;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Schema;
 use Throwable;
@@ -17,12 +19,10 @@ use Throwable;
  * php artisan abac:validate  -- exit 1 when any config or database policy is invalid.
  * Run it in CI next to Pest.
  */
+#[Description('Validate ABAC policies (condition DSL, attribute catalog, permission map)')]
+#[Signature('abac:validate {--no-database : Only check config/abac.php}')]
 final class ValidatePoliciesCommand extends Command
 {
-    protected $signature = 'abac:validate {--no-database : Only check config/abac.php}';
-
-    protected $description = 'Validate ABAC policies (condition DSL, attribute catalog, permission map)';
-
     public function handle(ConditionValidator $validator, Permissions $permissions): int
     {
         /** @var array<string, list<string>> $catalog */

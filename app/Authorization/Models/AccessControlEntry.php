@@ -10,6 +10,9 @@ use App\Authorization\Effect;
 use App\Authorization\Permissions;
 use App\Authorization\PolicyDecisionPoint;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -31,16 +34,14 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $granted_by
  * @property string|null $reason
  */
+#[Fillable([
+    'tenant_id', 'resource_type', 'resource_id', 'principal_type', 'principal_id',
+    'permissions', 'effect', 'expires_at', 'granted_by', 'reason',
+])]
+#[Table(name: 'access_control_entries')]
 class AccessControlEntry extends Model
 {
     public const PRINCIPAL_TYPES = ['user', 'role', 'group'];
-
-    protected $table = 'access_control_entries';
-
-    protected $fillable = [
-        'tenant_id', 'resource_type', 'resource_id', 'principal_type', 'principal_id',
-        'permissions', 'effect', 'expires_at', 'granted_by', 'reason',
-    ];
 
     /**
      * @return array<string, string>
@@ -56,7 +57,8 @@ class AccessControlEntry extends Model
     /**
      * @param  Builder<AccessControlEntry>  $query
      */
-    public function scopeActive(Builder $query): void
+    #[Scope]
+    protected function active(Builder $query): void
     {
         $query->where(fn (Builder $q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()));
     }

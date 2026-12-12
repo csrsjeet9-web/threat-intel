@@ -16,11 +16,11 @@ use Illuminate\Contracts\Config\Repository as Config;
  * $user->can(), @can, $this->authorize(), Gate::authorize() and the `can:`
  * middleware all end here. Other abilities fall through to normal gates/policies.
  */
-final class GateHook
+final readonly class GateHook
 {
     public function __construct(
-        private readonly PolicyDecisionPoint $pdp,
-        private readonly Config $config,
+        private PolicyDecisionPoint $pdp,
+        private Config $config,
     ) {}
 
     /**

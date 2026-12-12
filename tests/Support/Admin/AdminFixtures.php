@@ -19,7 +19,7 @@ use Tests\Support\Abac\AbacFixtures;
  */
 final class AdminFixtures
 {
-    public const ROLES = ['super-admin', 'security-admin', 'support', 'config-admin'];
+    public const array ROLES = ['super-admin', 'security-admin', 'support', 'config-admin'];
 
     public static function boot(): void
     {

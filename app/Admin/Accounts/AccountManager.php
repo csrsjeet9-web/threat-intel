@@ -29,13 +29,13 @@ use Illuminate\Validation\ValidationException;
  * (so it is safe to call from anywhere, not only the panel), requires a reason
  * and writes an audit row with before/after.
  */
-final class AccountManager
+final readonly class AccountManager
 {
     public function __construct(
-        private readonly AdminGate $gate,
-        private readonly AdminAudit $audit,
-        private readonly AccessControl $access,
-        private readonly Config $config,
+        private AdminGate $gate,
+        private AdminAudit $audit,
+        private AccessControl $access,
+        private Config $config,
     ) {}
 
     public function updateProfile(AccessSubject $admin, Model&AdminManageable $user, string $reason, string $name, string $email): void

@@ -26,13 +26,13 @@ use Illuminate\Validation\ValidationException;
  *   - an admin who is not cross-tenant can only write policies for their own tenant;
  *   - a database policy may not reuse the key of a code-reviewed config policy.
  */
-final class PolicyAdmin
+final readonly class PolicyAdmin
 {
     public function __construct(
-        private readonly AdminGate $gate,
-        private readonly AdminAudit $audit,
-        private readonly ConditionValidator $validator,
-        private readonly Config $config,
+        private AdminGate $gate,
+        private AdminAudit $audit,
+        private ConditionValidator $validator,
+        private Config $config,
     ) {}
 
     /**
@@ -70,7 +70,7 @@ final class PolicyAdmin
         $candidate = (new AccessPolicy)->forceFill(['tenant_id' => $data['tenant_id'] ?? null, 'resource_type' => $data['resource_type'] ?? '*']);
         $this->authorizeWrite($admin, $candidate);
 
-        $data['actions'] = array_values(array_filter(array_map('strval', (array) ($data['actions'] ?? [])), fn (string $a): bool => $a !== ''));
+        $data['actions'] = array_values(array_filter(array_map(strval(...), (array) ($data['actions'] ?? [])), fn (string $a): bool => $a !== ''));
         $check = $data + ['version' => $policy->version ?? 1];
         if ($policy->exists && ($data['key'] ?? $policy->key) === $policy->key) {
             $check['key'] = $policy->key;

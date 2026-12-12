@@ -6,6 +6,8 @@ namespace App\Authorization\Models;
 
 use App\Authorization\AuditTrail;
 use App\Authorization\PolicyDecisionPoint;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
@@ -21,13 +23,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property string $slug
  * @property string $name
  */
+#[Fillable(['tenant_id', 'kind', 'slug', 'name'])]
+#[Table(name: 'access_groups')]
 class AccessGroup extends Model
 {
     public const KINDS = ['role', 'group'];
-
-    protected $table = 'access_groups';
-
-    protected $fillable = ['tenant_id', 'kind', 'slug', 'name'];
 
     /**
      * @return BelongsToMany<Model, $this>

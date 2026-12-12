@@ -16,12 +16,12 @@ use Illuminate\Validation\ValidationException;
  * Save, preview and test-send templates. A test mail only ever goes to the
  * acting admin's own address (the panel is not a mail relay).
  */
-final class TemplateAdmin
+final readonly class TemplateAdmin
 {
     public function __construct(
-        private readonly AdminGate $gate,
-        private readonly AdminAudit $audit,
-        private readonly TemplateRenderer $renderer,
+        private AdminGate $gate,
+        private AdminAudit $audit,
+        private TemplateRenderer $renderer,
     ) {}
 
     public function save(AccessSubject $admin, string $reason, string $key, string $subject, string $body, bool $enabled = true): NotificationTemplate

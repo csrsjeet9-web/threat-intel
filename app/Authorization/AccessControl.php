@@ -32,13 +32,13 @@ use Illuminate\Support\Facades\DB;
  * Pass $actor = null only from trusted code (seeders, console, admin back office
  * that authorised the operator separately).
  */
-final class AccessControl
+final readonly class AccessControl
 {
     public function __construct(
-        private readonly PolicyDecisionPoint $pdp,
-        private readonly Permissions $permissions,
-        private readonly AuditTrail $audit,
-        private readonly Config $config,
+        private PolicyDecisionPoint $pdp,
+        private Permissions $permissions,
+        private AuditTrail $audit,
+        private Config $config,
     ) {}
 
     /**

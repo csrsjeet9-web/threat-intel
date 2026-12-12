@@ -1,5 +1,7 @@
 <?php
 
+use App\Authorization\Models\AccessControlEntry;
+use App\Authorization\Models\AccessPolicy;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
 use Tests\Support\Abac\AuthorizationScanner;
@@ -42,4 +44,4 @@ arch('the access-control module uses strict types')
 
 arch('controllers do not query ACL tables directly (use AccessControl)')
     ->expect('App\Http\Controllers')
-    ->not->toUse(['App\Authorization\Models\AccessControlEntry', 'App\Authorization\Models\AccessPolicy']);
+    ->not->toUse([AccessControlEntry::class, AccessPolicy::class]);

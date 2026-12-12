@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Admin\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -18,12 +20,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $enabled
  * @property string|null $updated_by
  */
+#[Fillable(['key', 'subject', 'body', 'enabled'])]
+#[Table(name: 'notification_templates')]
 class NotificationTemplate extends Model
 {
-    protected $table = 'notification_templates';
-
-    protected $fillable = ['key', 'subject', 'body', 'enabled'];
-
     /**
      * @return array<string, string>
      */

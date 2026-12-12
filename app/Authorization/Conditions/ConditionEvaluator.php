@@ -39,7 +39,7 @@ use UnitEnum;
 final class ConditionEvaluator
 {
     /** Comparison operators and their arity. */
-    public const OPERATORS = [
+    public const array OPERATORS = [
         'eq' => 2,
         'ne' => 2,
         'in' => 2,
@@ -55,13 +55,13 @@ final class ConditionEvaluator
         'ip_in' => 2,
     ];
 
-    public const LOGICAL = ['all', 'any', 'not'];
+    public const array LOGICAL = ['all', 'any', 'not'];
 
-    public const ROOTS = ['subject', 'resource', 'env', 'action'];
+    public const array ROOTS = ['subject', 'resource', 'env', 'action'];
 
-    public const MAX_DEPTH = 12;
+    public const int MAX_DEPTH = 12;
 
-    private const PATH = '/^(?:action|(?:subject|resource|env)(?:\.[a-z][a-z0-9_]{0,63}){1,3})$/';
+    private const string PATH = '/^(?:action|(?:subject|resource|env)(?:\.[a-z][a-z0-9_]{0,63}){1,3})$/';
 
     /**
      * @param  array<string, mixed>  $context
@@ -344,7 +344,7 @@ final class ConditionEvaluator
         if (! is_array($ranges) || $ranges === []) {
             return false;
         }
-        $list = array_values(array_filter($ranges, 'is_string'));
+        $list = array_values(array_filter($ranges, is_string(...)));
 
         return $list !== [] && IpUtils::checkIp($ip, $list);
     }

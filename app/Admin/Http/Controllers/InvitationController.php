@@ -16,9 +16,9 @@ use Illuminate\Support\Facades\Auth;
  * GET/POST /invitation/{invitation}?token=..&expires=..&signature=..
  * Both routes sit behind the "signed" middleware; the token is checked again.
  */
-final class InvitationController
+final readonly class InvitationController
 {
-    public function __construct(private readonly Invitations $invitations) {}
+    public function __construct(private Invitations $invitations) {}
 
     public function show(Request $request, int $invitation): View
     {

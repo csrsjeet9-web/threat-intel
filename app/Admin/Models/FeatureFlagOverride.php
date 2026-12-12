@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Admin\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -18,13 +20,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $active
  * @property string|null $updated_by
  */
+#[Fillable(['feature', 'scope_type', 'scope_id', 'active', 'updated_by'])]
+#[Table(name: 'feature_flag_overrides')]
 class FeatureFlagOverride extends Model
 {
     public const SCOPES = ['global', 'tenant', 'user'];
-
-    protected $table = 'feature_flag_overrides';
-
-    protected $fillable = ['feature', 'scope_type', 'scope_id', 'active', 'updated_by'];
 
     /**
      * @return array<string, string>

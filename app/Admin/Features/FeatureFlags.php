@@ -9,6 +9,7 @@ use App\Admin\Authorization\AdminGate;
 use App\Admin\Models\FeatureFlagOverride;
 use App\Authorization\Contracts\AccessSubject;
 use App\Authorization\Exceptions\AccessControlException;
+use App\Models\User;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Database\Eloquent\Model;
 use InvalidArgumentException;
@@ -27,12 +28,12 @@ use Throwable;
  *   Feature::active('new-dashboard')            // current user
  *   Feature::for($user)->active('new-dashboard')
  */
-final class FeatureFlags
+final readonly class FeatureFlags
 {
     public function __construct(
-        private readonly Config $config,
-        private readonly AdminAudit $audit,
-        private readonly AdminGate $gate,
+        private Config $config,
+        private AdminAudit $audit,
+        private AdminGate $gate,
     ) {}
 
     /**
@@ -149,7 +150,7 @@ final class FeatureFlags
         }
         if ($scopeType === 'user') {
             /** @var class-string<Model> $model */
-            $model = $this->config->get('admin-panel.user_model', 'App\\Models\\User');
+            $model = $this->config->get('admin-panel.user_model', User::class);
             $user = $model::query()->find($scopeId);
             $key = (string) $this->config->get('abac.tenancy.subject_attribute', 'tenant_id');
             $userTenant = $user?->getAttribute($key);

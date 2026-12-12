@@ -9,6 +9,7 @@ use App\Admin\Authorization\AdminGate;
 use App\Admin\Filament\Concerns\AdminActions;
 use App\Authorization\Contracts\AccessSubject;
 use App\Authorization\Models\AccessGroup;
+use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Resources\RelationManagers\RelationManager;
@@ -76,7 +77,7 @@ class MembersRelationManager extends RelationManager
     private function candidates(string $search): array
     {
         /** @var class-string<Model> $model */
-        $model = config('admin-panel.user_model', 'App\\Models\\User');
+        $model = config('admin-panel.user_model', User::class);
         $tenant = $this->getOwnerRecord()->getAttribute('tenant_id');
         $column = (string) config('abac.tenancy.subject_attribute', 'tenant_id');
 
@@ -89,7 +90,7 @@ class MembersRelationManager extends RelationManager
     private function findUser(mixed $id): (Model&AccessSubject)|null
     {
         /** @var class-string<Model> $model */
-        $model = config('admin-panel.user_model', 'App\\Models\\User');
+        $model = config('admin-panel.user_model', User::class);
         $user = is_scalar($id) ? $model::query()->find($id) : null;
 
         return $user instanceof AccessSubject ? $user : null;

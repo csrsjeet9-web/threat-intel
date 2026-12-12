@@ -51,7 +51,7 @@ class ListAccessControlEntries extends ListRecords
                     (string) $data['resource_id'],
                     (string) $data['principal_type'],
                     (string) $data['principal_id'],
-                    array_values(array_map('strval', (array) $data['permissions'])),
+                    array_values(array_map(strval(...), (array) $data['permissions'])),
                     Effect::from((string) $data['effect']),
                     filled($data['expires_at'] ?? null) ? CarbonImmutable::parse((string) $data['expires_at']) : null,
                 ), 'Access granted')),

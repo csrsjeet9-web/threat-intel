@@ -23,9 +23,9 @@ use Throwable;
  *   Login      record, reset the counter, stamp last_login_at
  * (EnsureAccountIsUsable also signs such accounts out on any later request.)
  */
-final class LoginSecurity
+final readonly class LoginSecurity
 {
-    public function __construct(private readonly SettingsRepository $settings) {}
+    public function __construct(private SettingsRepository $settings) {}
 
     public function subscribe(Dispatcher $events): void
     {

@@ -22,13 +22,13 @@ use Illuminate\Validation\ValidationException;
  * the content (not the client's claim), SVG is refused, size is capped, and the
  * file is stored under a random name.
  */
-final class Branding
+final readonly class Branding
 {
     public function __construct(
-        private readonly SettingsRepository $settings,
-        private readonly Config $config,
-        private readonly FilesystemFactory $files,
-        private readonly ValidationFactory $validator,
+        private SettingsRepository $settings,
+        private Config $config,
+        private FilesystemFactory $files,
+        private ValidationFactory $validator,
     ) {}
 
     public function name(): string

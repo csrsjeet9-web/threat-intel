@@ -12,21 +12,21 @@ use Illuminate\Auth\Access\Response;
  */
 final readonly class Decision
 {
-    public const UNAUTHENTICATED = 'unauthenticated';
+    public const string UNAUTHENTICATED = 'unauthenticated';
 
-    public const TENANT_MISMATCH = 'tenant_mismatch';
+    public const string TENANT_MISMATCH = 'tenant_mismatch';
 
-    public const ACL_DENY = 'acl_deny';
+    public const string ACL_DENY = 'acl_deny';
 
-    public const POLICY_ERROR = 'policy_error';
+    public const string POLICY_ERROR = 'policy_error';
 
-    public const POLICY_DENY = 'policy_deny';
+    public const string POLICY_DENY = 'policy_deny';
 
-    public const ACL_ALLOW = 'acl_allow';
+    public const string ACL_ALLOW = 'acl_allow';
 
-    public const POLICY_ALLOW = 'policy_allow';
+    public const string POLICY_ALLOW = 'policy_allow';
 
-    public const DEFAULT_DENY = 'default_deny';
+    public const string DEFAULT_DENY = 'default_deny';
 
     /**
      * @param  list<string>  $matched

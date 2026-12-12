@@ -14,6 +14,7 @@ use App\Authorization\AuditTrail;
 use App\Authorization\Contracts\AccessSubject;
 use App\Authorization\Exceptions\AccessControlException;
 use App\Authorization\Models\AccessGroup;
+use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Database\Eloquent\Model;
@@ -30,14 +31,14 @@ use Illuminate\Validation\ValidationException;
  * whose SHA-256 is stored. Accepting creates the account in the invitation's
  * tenant with the invited roles.
  */
-final class Invitations
+final readonly class Invitations
 {
     public function __construct(
-        private readonly AdminGate $gate,
-        private readonly AdminAudit $audit,
-        private readonly AccessControl $access,
-        private readonly AuditTrail $trail,
-        private readonly Config $config,
+        private AdminGate $gate,
+        private AdminAudit $audit,
+        private AccessControl $access,
+        private AuditTrail $trail,
+        private Config $config,
     ) {}
 
     /**
@@ -182,7 +183,7 @@ final class Invitations
     private function userModel(): string
     {
         /** @var class-string<Model> $model */
-        $model = $this->config->get('admin-panel.user_model', 'App\\Models\\User');
+        $model = $this->config->get('admin-panel.user_model', User::class);
 
         return $model;
     }

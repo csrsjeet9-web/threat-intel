@@ -23,13 +23,13 @@ use Illuminate\Database\Eloquent\Relations\Relation;
  * With admin-panel.acl.delegate_as_actor (default) the admin is the delegating
  * actor, so they need "share" on the record and can only grant what they hold.
  */
-final class AclAdmin
+final readonly class AclAdmin
 {
     public function __construct(
-        private readonly AdminGate $gate,
-        private readonly AdminAudit $audit,
-        private readonly AccessControl $access,
-        private readonly Config $config,
+        private AdminGate $gate,
+        private AdminAudit $audit,
+        private AccessControl $access,
+        private Config $config,
     ) {}
 
     /**

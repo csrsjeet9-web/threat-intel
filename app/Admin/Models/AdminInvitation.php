@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Admin\Models;
 
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -23,14 +26,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property CarbonInterface|null $revoked_at
  * @property int|null $user_id
  */
+#[Guarded(['*'])]
+#[Hidden(['token_hash'])]
+#[Table(name: 'admin_invitations')]
 class AdminInvitation extends Model
 {
-    protected $table = 'admin_invitations';
-
-    protected $guarded = ['*'];
-
-    protected $hidden = ['token_hash'];
-
     /**
      * @return array<string, string>
      */

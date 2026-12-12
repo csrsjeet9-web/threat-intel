@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Admin\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -17,6 +19,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $guard
  * @property string|null $ip
  */
+#[Fillable(['type', 'user_id', 'identifier', 'guard', 'ip'])]
+#[Table(name: 'security_events')]
 class SecurityEvent extends Model
 {
     public const UPDATED_AT = null;
@@ -28,8 +32,4 @@ class SecurityEvent extends Model
     public const LOCKOUT = 'lockout';
 
     public const BLOCKED_LOGIN = 'blocked_login';
-
-    protected $table = 'security_events';
-
-    protected $fillable = ['type', 'user_id', 'identifier', 'guard', 'ip'];
 }

@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Admin\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
+use Illuminate\Database\Eloquent\Attributes\WithoutTimestamps;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -16,20 +21,13 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $user_agent
  * @property int $last_activity
  */
+#[Guarded(['*'])]
+#[Hidden(['payload'])]
+#[Table(name: 'sessions', keyType: 'string')]
+#[WithoutIncrementing]
+#[WithoutTimestamps]
 class UserSession extends Model
 {
-    public $timestamps = false;
-
-    public $incrementing = false;
-
-    protected $table = 'sessions';
-
-    protected $keyType = 'string';
-
-    protected $hidden = ['payload'];
-
-    protected $guarded = ['*'];
-
     /**
      * @return array<string, string>
      */

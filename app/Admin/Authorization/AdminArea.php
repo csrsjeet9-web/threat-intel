@@ -17,16 +17,16 @@ use App\Authorization\Contracts\ProtectedResource;
  *   owner_id        the target account's id, so policies can forbid acting on yourself
  *   classification  'super-admin' | 'admin' | 'standard' for account targets
  */
-final class AdminArea implements ProtectedResource
+final readonly class AdminArea implements ProtectedResource
 {
-    public const TYPE = 'admin-panel';
+    public const string TYPE = 'admin-panel';
 
     /**
      * @param  array<string, mixed>  $attributes
      */
     public function __construct(
-        private readonly ?string $id = null,
-        private readonly array $attributes = [],
+        private ?string $id = null,
+        private array $attributes = [],
     ) {}
 
     public function accessResourceType(): string

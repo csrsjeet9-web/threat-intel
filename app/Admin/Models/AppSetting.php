@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Admin\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -17,14 +20,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $is_secret
  * @property string|null $updated_by
  */
+#[Fillable(['group', 'key', 'value', 'is_secret', 'updated_by'])]
+#[Hidden(['value'])]
+#[Table(name: 'app_settings')]
 class AppSetting extends Model
 {
-    protected $table = 'app_settings';
-
-    protected $fillable = ['group', 'key', 'value', 'is_secret', 'updated_by'];
-
-    protected $hidden = ['value'];
-
     /**
      * @return array<string, string>
      */

@@ -15,7 +15,7 @@ use App\Authorization\Policy;
  */
 final class ConditionValidator
 {
-    public const MAX_NODES = 200;
+    public const int MAX_NODES = 200;
 
     /**
      * @param  array<string, list<string>>  $catalog  root => attribute names; an empty list means "any name"

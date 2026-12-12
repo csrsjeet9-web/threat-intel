@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Authorization\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
 
@@ -22,16 +24,14 @@ use LogicException;
  * @property bool $sensitive
  * @property string|null $ip
  */
+#[Fillable([
+    'user_id', 'tenant_id', 'action', 'resource_type', 'resource_id',
+    'allowed', 'reason', 'matched', 'sensitive', 'ip',
+])]
+#[Table(name: 'access_decision_logs')]
 class AccessDecisionLog extends Model
 {
     public const UPDATED_AT = null;
-
-    protected $table = 'access_decision_logs';
-
-    protected $fillable = [
-        'user_id', 'tenant_id', 'action', 'resource_type', 'resource_id',
-        'allowed', 'reason', 'matched', 'sensitive', 'ip',
-    ];
 
     /**
      * @return array<string, string>

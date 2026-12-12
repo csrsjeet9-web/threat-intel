@@ -18,11 +18,11 @@ use Illuminate\Http\Request;
  *   mfa_level  0 none, 1 password, 2 second factor, 3 phishing-resistant (set by your login code)
  *   channel    'web' or 'console'
  */
-final class EnvironmentResolver
+final readonly class EnvironmentResolver
 {
     public function __construct(
-        private readonly Container $app,
-        private readonly Config $config,
+        private Container $app,
+        private Config $config,
     ) {}
 
     /**

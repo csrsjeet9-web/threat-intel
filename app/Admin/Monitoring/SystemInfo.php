@@ -23,14 +23,14 @@ use Throwable;
  * Read-only facts for the System page, the scheduler heartbeat, the backup
  * status written by the weekly dump job, and the maintenance-mode switch.
  */
-final class SystemInfo
+final readonly class SystemInfo
 {
     public function __construct(
-        private readonly Application $app,
-        private readonly Config $config,
-        private readonly CacheFactory $cache,
-        private readonly AdminGate $gate,
-        private readonly AdminAudit $audit,
+        private Application $app,
+        private Config $config,
+        private CacheFactory $cache,
+        private AdminGate $gate,
+        private AdminAudit $audit,
     ) {}
 
     /**
