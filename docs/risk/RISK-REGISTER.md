@@ -38,6 +38,7 @@ the plan and a readable summary. `/risk-review` keeps the two in step.
 
 ## 3. Register (summary; keep in step with the YAML)
 R-1 to R-3 are the kit's seed entries. R-4 to R-13 are the first ten app risks (MASTER §7, §10).
+R-14 to R-16 were added at stage 2 from the spec's candidate risks (specs/001-core/THREATS.md).
 
 | ID | Title | Type | Source | Links | L | I | Score | Treatment | Owner | Due | Status | Review by | Residual |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -54,6 +55,9 @@ R-1 to R-3 are the kit's seed entries. R-4 to R-13 are the first ten app risks (
 | R-11 | Source licence breach | supplier | brief | TI-24, TI-41, TI-42, TI-45 | 3 | 3 | 9 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 3 |
 | R-12 | [K]/[?] source details turn out wrong | project | brief | MASTER §10 | 4 | 2 | 8 | reduce | repo owner | 2027-01-31 | open | 2027-01-13 | 2 |
 | R-13 | Upstream source changes or stops; silent degradation | continuity | brief | TI-04, TI-10, TI-43 | 3 | 3 | 9 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 3 |
+| R-14 | Licence breach via stored news summaries or excerpts | supplier | threat-model | R-11, TI-24, TI-45 | 2 | 3 | 6 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 2 |
+| R-15 | SSRF via user-entered webhook or Slack URLs | security | threat-model | R-6, TI-05, TI-32.4 | 2 | 4 | 8 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 2 |
+| R-16 | TLP leak via unclear community/RED rule | security | threat-model | R-8, TI-40.2, TI-40.6 | 2 | 4 | 8 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 2 |
 
 ## 4. Accepted risks
 Accepted at stage 0 approval, as an interim decision while the treatments are built (they stay

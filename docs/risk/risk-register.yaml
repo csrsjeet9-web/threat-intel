@@ -9,6 +9,8 @@
 # app risks, from MASTER.md section 7 (STRIDE threats) and section 10 (open items).
 # Entries scoring >= 12 (R-1, R-2, R-4, R-5, R-8) were accepted by the risk acceptor at stage 0
 # approval (2026-12-13) until 2027-03-13, while their treatments are built.
+# Stage 2 (2026-12-13): R-14 to R-16 are the three candidate risks from specs/001-core/SPEC.md
+# (Q-14, Q-18, Q-7/Q-9), analysed in specs/001-core/THREATS.md (001-T10, 001-T4, 001-T20).
 version: 1
 plan:
   appetite: 12            # scores at or above this must be treated or accepted
@@ -245,3 +247,57 @@ risks:
     notes: >-
       Multiple sources per field (cvelistV5, Vulnrichment, OSV/GHSA alongside NVD; KEV JSON plus the
       GitHub mirror); per-source health with lag and error rate; failed runs alert admins.
+  - id: R-14
+    title: Licence breach through stored news summaries or article excerpts
+    type: supplier
+    source: threat-model
+    links: [R-11, TI-24, TI-45, Q-14, 001-T10]
+    likelihood: 2
+    impact: 3
+    score: 6
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 2
+    notes: >-
+      Automatic news ingestion stores title, link and date only (TI-24); own-words summaries are
+      entered only by curators through TI-45; no feed summary or excerpt column is filled
+      automatically; licence record and attribution per source (TI-41).
+  - id: R-15
+    title: SSRF through user-entered webhook or Slack URLs
+    type: security
+    source: threat-model
+    links: [R-6, TI-05, TI-32.4, Q-18, 001-T4, ADR-0009]
+    likelihood: 2
+    impact: 4
+    score: 8
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 2
+    notes: >-
+      HTTPS only, admin-managed webhook host allowlist separate from source hosts, SSRF guard on the
+      resolved IP with the connection pinned, redirects refused; checked on save and again before
+      every delivery (TI-32.4) through the single OutboundHttp gateway.
+  - id: R-16
+    title: TLP leak through an unclear community or RED rule
+    type: security
+    source: threat-model
+    links: [R-8, TI-40.2, TI-40.6, Q-7, Q-9, 001-T20, ADR-0005]
+    likelihood: 2
+    impact: 4
+    score: 8
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 2
+    notes: >-
+      Rules fixed in SPEC (community = all signed-in users; RED only to named intel leads); separate
+      deny policies for RED and AMBER; grant wrapper refuses non-intel-leads on RED; matrix tests per
+      role and TLP level (TI-40.2, TI-40.6).
