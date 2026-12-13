@@ -10,7 +10,6 @@ use App\Admin\Settings\SettingsRepository;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Validated;
-use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -25,14 +24,8 @@ use Throwable;
  */
 final readonly class LoginSecurity
 {
+    /** Registered in AdminServiceProvider::boot() as class-string listeners, so it is built only when an event fires. */
     public function __construct(private SettingsRepository $settings) {}
-
-    public function subscribe(Dispatcher $events): void
-    {
-        $events->listen(Failed::class, [self::class, 'failed']);
-        $events->listen(Validated::class, [self::class, 'validated']);
-        $events->listen(Login::class, [self::class, 'login']);
-    }
 
     public function failed(Failed $event): void
     {
