@@ -104,4 +104,4 @@ Values follow DESIGN §1.8 and ADR-0010 (approved by the owner on 2026-12-13).
 Residual risk: low to medium (medium only for the missing portability export). Proceed? yes with
 conditions: (1) privacy notice before anyone other than the owner uses the app; (2) portability
 export specced before a second user is invited; (3) mail provider and Supabase DPA recorded in §3.
-Signed off by: pending, repo owner to sign after review. Risks recorded: R-8, R-9, R-15, R-16.
+Signed off by: repo owner, 2026-12-13. Risks recorded: R-8, R-9, R-15, R-16.
