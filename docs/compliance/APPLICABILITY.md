@@ -99,3 +99,4 @@ The evidence column points to files in this repository. Full mapping: `docs/kit/
 |---|---|---|---|
 | Free Supabase plan has no automatic backups | Personal project, no budget; weekly dump instead | R-2 | 2027-03-13 |
 | 99.5% availability target not measured while the app runs only on the owner's machine | No hosting yet; revisit when deployed | - | At first deployment |
+| CLAUDE.md is over the 200-line limit (master prompt rule 9) | Known exception: the extra lines are the block that `boost:install` generates and rewrites; the hand-written part stays short | - | When Boost guidelines are next regenerated |

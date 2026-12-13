@@ -82,7 +82,8 @@ Sources: MASTER §3, Tier 1 first in the listed order, then Tier 2 news/research
 
 Other stage 0 decisions: the kit's file paths are kept (`docs/compliance/APPLICABILITY.md`,
 `docs/risk/RISK-REGISTER.md` + `risk-register.yaml`), so MASTER-PROMPT's `docs/risk/register.md`
-means those files; PDPA is treated as applying (DPIA lite at stage 2); R-1, R-2, R-4, R-5 and R-8
+means those files; the stage 1 spec goes in `specs/001-core/SPEC.md` (kit path; MASTER-PROMPT S1's `docs/SPEC.md` means that file);
+PDPA is treated as applying (DPIA lite at stage 2); R-1, R-2, R-4, R-5 and R-8
 are accepted until 2027-03-13.
 
 ## 8. Examples of the outcome
