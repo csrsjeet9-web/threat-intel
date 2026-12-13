@@ -98,7 +98,7 @@ From specs/001-core/THREATS.md:
 | triage_events, export_approvals | indefinite (audit) | append-only |
 | Backups | as CONTINUITY.md (weekly dump, rotated) | off-site, encrypted |
 
-Values follow DESIGN §1.8 and ADR-0010 (proposals until the owner approves them).
+Values follow DESIGN §1.8 and ADR-0010 (approved by the owner on 2026-12-13).
 
 ## 8. Decision
 Residual risk: low to medium (medium only for the missing portability export). Proceed? yes with

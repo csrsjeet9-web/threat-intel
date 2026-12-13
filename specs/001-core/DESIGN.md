@@ -1,11 +1,11 @@
 # DESIGN 001: Threat Intelligence Live Updates, core release
 
-Spec: ./SPEC.md (Approved 2026-12-13)   Threats: ./THREATS.md   Status: Draft   <!-- Draft -> Approved -->
+Spec: ./SPEC.md (Approved 2026-12-13)   Threats: ./THREATS.md   Status: Approved (2026-12-13)   <!-- Draft -> Approved -->
 
 This is the stage 2 design that MASTER-PROMPT S2 calls `docs/DESIGN.md` (BRIEF §7: kit paths). It adds no
 requirement: every table, value and rule traces to a SPEC AC, a SPEC decision (Q-n) or MASTER.
-Values marked **PROPOSAL** are the decisions the spec left for design (Q-11, Q-13, Q-15, Q-24). They wait
-for the owner's approval and are recorded in ADRs with Status: Proposed.
+The decisions the spec left for design (Q-11, Q-13, Q-15, Q-24) were approved by the owner on
+2026-12-13 as written and are recorded in ADR-0001, ADR-0002 and ADR-0010 (all ADRs 0001-0010 Accepted).
 
 Installed versions used (composer.json): Laravel 13, Livewire 4, Flux 2, Filament 5.12, Pennant 1.28,
 Fortify 1.45, Pest 5. The kit's ABAC module (`app/Authorization`) and admin panel (`app/Admin`) are
@@ -200,7 +200,7 @@ prompts run. If `pg_partman` is missing, a scheduled `partitions:ensure` command
 partitions with plain DDL instead (no package). Every migration has a working `down()`; later changes
 are additive only (TI-54).
 
-### 1.8 Retention (PROPOSAL, ADR-0010)
+### 1.8 Retention (approved 2026-12-13, ADR-0010)
 | Table | Keep | How |
 |---|---|---|
 | raw_items | 90 days | Drop old partitions (pg); `MassPrunable` (SQLite) |
@@ -229,7 +229,7 @@ Rejected alternatives:
 - Partitioning `indicators` as MASTER §4 words it: breaks the global unique key the upsert needs (ADR-0004).
 - Broadcasting item data to a shared channel: one channel bug would leak AMBER/RED text (ADR-0006).
 - A notification-channel package for Slack/Telegram: not in MASTER §4; the HTTP client through the
-  outbound gateway is enough (Questions, §9).
+  outbound gateway is enough (Decisions, §9).
 - A separate Livewire Sources page for Intel leads: two UIs for one action (ADR-0008).
 
 ### 2.1 SourceConnector contract and the worked connector (TI-51, MASTER §4)
@@ -333,7 +333,7 @@ per-source cursor: one catch-up fetch per source, not one per missed interval.
 
 ## 4. Scoring and the values left for design
 
-### 4.1 Record identity and newer-wins (Q-11) — **PROPOSAL** (ADR-0001)
+### 4.1 Record identity and newer-wins (Q-11) — approved 2026-12-13 (ADR-0001)
 Identity per record type:
 | Type | Identity |
 |---|---|
@@ -363,7 +363,7 @@ Two sources giving the same field at the same time: the source earlier in `confi
 `precedence` wins (cvelistV5 > Vulnrichment > NVD > others for CVSS; FIRST for EPSS). A no-change upsert
 fires no event.
 
-### 4.2 Base priority (Q-13) — **PROPOSAL** (ADR-0002), `config/scoring.php`
+### 4.2 Base priority (Q-13) — approved 2026-12-13 (ADR-0002), `config/scoring.php`
 Evaluated top to bottom; the first rule that matches wins.
 | Priority | Rule (defaults) |
 |---|---|
@@ -378,11 +378,11 @@ Evaluated top to bottom; the first rule that matches wins.
   (Track -> Attend -> Act), in alerts and that user's dashboard; the stored `base_priority` is unchanged.
 - `score_explain`: `{"inputs": {"kev": true, "epss": 0.12, "cvss": 9.8, "cvss_version": "4.0", "exploit": false}, "rule": "act.kev", "config_version": 1}` shown on the item (TI-11.2).
 
-### 4.3 EPSS threshold (Q-15) — **PROPOSAL** (ADR-0002)
+### 4.3 EPSS threshold (Q-15) — approved 2026-12-13 (ADR-0002)
 `scoring.epss_threshold = 0.10`. TI-12 fires when the previous EPSS was below 0.10 and the new one is
 >= 0.10 (crossing from below), and on any new KEV listing.
 
-### 4.4 Field lengths and per-user limits (Q-24) — **PROPOSAL** (ADR-0010), `config/limits.php`
+### 4.4 Field lengths and per-user limits (Q-24) — approved 2026-12-13 (ADR-0010), `config/limits.php`
 | Field | Rule |
 |---|---|
 | Triage reason | required, 3-1000 characters |
@@ -575,20 +575,22 @@ Only those MASTER §4 names, each proposed and approved before its install task:
 |---|---|---|
 | laravel/reverb | live updates (TI-30) | to install (phase A, Reverb task) |
 | laravel/horizon | queue supervision in production | to install (needs Redis; Linux only) |
-| Redis | queues, Horizon, Reverb scaling | production service |
+| Redis (phpredis extension) | queues, Horizon, Reverb scaling | production Linux host only; no Composer package |
 | rootshell/cvss-calculator | CVSS 4 scores (TI-11.1) | to install (scoring task); check it exists on Packagist and supports PHP 8.4 first |
 | cboxdk/laravel-ssrf | SSRF guard (TI-05.4) | to install (gateway task); same check |
 | Laravel HTTP client | thin clients for NVD, OSV, MISP | built in |
-| laravel-echo (npm) | browser side of Reverb (MASTER §4 "Echo") | to install with Reverb |
+| laravel-echo + pusher-js (npm) | browser side of Reverb (MASTER §4 "Echo"; pusher-js is Echo's Reverb transport, approved 2026-12-13) | to install in the Reverb task |
 | filament/filament, laravel/pennant | admin, flags | installed |
 
-### Questions (not named in MASTER §4: owner decides)
-1. `pusher-js` (npm): Echo's Reverb transport needs it. Approve with laravel-echo?
-2. Redis client: the `phpredis` extension (no Composer package) or `predis/predis` (a package)? Recommendation: phpredis on the Linux host; database queue locally.
-3. Slack and Telegram delivery through the HTTP client and `OutboundHttp`, with no notification-channel package (recommended), or `laravel/slack-notification-channel` / `laravel-notification-channels/telegram`?
-4. STIX 2.1 bundles built by hand from arrays (recommended; no maintained PHP STIX library) or a package?
-5. RSS/CSAF parsing with `ext-dom`/`SimpleXML` (recommended) or a feed package?
-6. `pg_partman` and `pg_trgm` on the Supabase project [?]: confirm at SB time; fallback in §1.7.
+### Decisions (owner, 2026-12-13; these were the open library questions)
+1. `pusher-js` (npm): approved, installed with laravel-echo in the Reverb task.
+2. Redis client: the `phpredis` extension on the Linux production host, no Composer package. Locally on
+   Windows the database queue is used, so no Redis is needed there.
+3. Slack and Telegram: plain Laravel HTTP client through `OutboundHttp`; no notification-channel packages.
+4. STIX 2.1: bundles built by hand from arrays; no library.
+5. RSS/CSAF: `ext-dom`/`SimpleXML` with network and entity loading off and the size cap applied before
+   parsing; no feed package.
+6. `pg_partman` and `pg_trgm`: checked on the Supabase project at the SB step; the fallback in §1.7 stays.
 
 ## 10. Risks and open questions
 - Tenancy on (`ABAC_TENANCY=true`) is **not supported for ingested items** in the core: they are stored
@@ -596,7 +598,7 @@ Only those MASTER §4 names, each proposed and approved before its install task:
   later shared-records rule (a design change with its own ADR). Recorded here, not solved.
 - Per-user broadcast fan-out costs one PDP check per eligible user per AMBER/RED item; fine for a
   single-tenant personal app, revisit before multi-tenant use.
-- Values in §1.8 and §4 are proposals until the owner approves ADR-0001, 0002 and 0010.
+- Values in §1.8 and §4 were approved by the owner on 2026-12-13 (ADR-0001, 0002, 0010).
 - Risk register: R-14, R-15, R-16 added at this stage; THREATS rows map to R-4 to R-16.
 
 ## 11. ADRs

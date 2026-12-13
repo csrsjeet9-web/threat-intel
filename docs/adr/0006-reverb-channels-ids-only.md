@@ -1,6 +1,6 @@
 # ADR 0006: Reverb channel layout and ids-only payloads
 
-Date: 2026-12-13   Status: Proposed (owner to approve; stage 2, specs/001-core/DESIGN.md)
+Date: 2026-12-13   Status: Accepted (owner, 2026-12-13; stage 2, specs/001-core/DESIGN.md)
 
 ## Context
 TI-30.1 broadcasts new and changed items over Reverb to the channels of users ABAC allows; TI-30.2

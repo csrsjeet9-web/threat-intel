@@ -1,6 +1,6 @@
 # ADR 0002: Base priority rule and EPSS threshold (Q-13, Q-15)
 
-Date: 2026-12-13   Status: Proposed (owner to approve; stage 2, specs/001-core/DESIGN.md)
+Date: 2026-12-13   Status: Accepted (owner, 2026-12-13; stage 2, specs/001-core/DESIGN.md)
 
 ## Context
 TI-11.1 computes Act / Attend / Track from KEV status, EPSS, CVSS 4 (falling back to 3.1) and exploit or

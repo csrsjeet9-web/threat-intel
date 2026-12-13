@@ -1,6 +1,6 @@
 # ADR 0007: Morph aliases for references to items
 
-Date: 2026-12-13   Status: Proposed (owner to approve; stage 2, specs/001-core/DESIGN.md)
+Date: 2026-12-13   Status: Accepted (owner, 2026-12-13; stage 2, specs/001-core/DESIGN.md)
 
 ## Context
 Alerts, triage states and events, ACL entries and ATT&CK technique links all point at "an item",

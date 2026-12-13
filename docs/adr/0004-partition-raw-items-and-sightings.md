@@ -1,6 +1,6 @@
 # ADR 0004: Partition raw_items and indicator_sightings, not indicators
 
-Date: 2026-12-13   Status: Proposed (owner to approve; stage 2, specs/001-core/DESIGN.md)
+Date: 2026-12-13   Status: Accepted (owner, 2026-12-13; stage 2, specs/001-core/DESIGN.md)
 
 ## Context
 MASTER §4 says "monthly partitions with pg_partman for indicators and raw items". On Postgres every

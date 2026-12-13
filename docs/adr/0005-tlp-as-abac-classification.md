@@ -1,6 +1,6 @@
 # ADR 0005: TLP enforced through the kit's ABAC module
 
-Date: 2026-12-13   Status: Proposed (owner to approve; stage 2, specs/001-core/DESIGN.md)
+Date: 2026-12-13   Status: Accepted (owner, 2026-12-13; stage 2, specs/001-core/DESIGN.md)
 
 ## Context
 TI-40.2 requires the TLP matrix (MASTER §6) to be enforced through ABAC for viewing, notifying,

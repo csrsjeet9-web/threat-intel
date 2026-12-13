@@ -1,6 +1,6 @@
 # ADR 0008: Source management in Filament, with a narrow intel-lead grant
 
-Date: 2026-12-13   Status: Proposed (owner to approve; stage 2, specs/001-core/DESIGN.md)
+Date: 2026-12-13   Status: Accepted (owner, 2026-12-13; stage 2, specs/001-core/DESIGN.md)
 
 ## Context
 TI-43.1 lets Intel leads and admins enable or disable sources and set intervals; TI-43.2 lets only

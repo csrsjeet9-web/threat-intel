@@ -1,6 +1,6 @@
 # ADR 0003: SQLite for local and tests, Postgres features behind driver checks
 
-Date: 2026-12-13   Status: Proposed (owner to approve; stage 2, specs/001-core/DESIGN.md)
+Date: 2026-12-13   Status: Accepted (owner, 2026-12-13; stage 2, specs/001-core/DESIGN.md)
 
 ## Context
 Local development and tests use SQLite (CLAUDE.md, BRIEF §6). MASTER §4 wants Postgres features

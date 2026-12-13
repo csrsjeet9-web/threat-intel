@@ -10,7 +10,7 @@ Status values: Not started | In progress (stage N) | Done.
 | # | Item | IDs | Contents (MASTER §8) | Status |
 |---|---|---|---|---|
 | 0 | Brief and environment | - | BRIEF.md, APPLICABILITY.md, risk register opened, this roadmap | Done (approved 2026-12-13) |
-| 1 | Core spec, design, tasks | TI-01 to TI-56 | `specs/001-core/SPEC.md` from MASTER §2 (kit path, owner decision 2026-12-13); DESIGN.md (schema first), THREATS.md, risk register; TASKS.md with one task per connector and recorded fixtures | Next: stage 1 (spec) |
+| 1 | Core spec, design, tasks | TI-01 to TI-56 | `specs/001-core/SPEC.md` from MASTER §2 (kit path, owner decision 2026-12-13); DESIGN.md (schema first), THREATS.md, risk register; TASKS.md with one task per connector and recorded fixtures | In progress: stages 0-2 done (spec approved 2026-12-13; design, THREATS.md, DPIA lite, risks R-14 to R-16 and ADRs 0001-0010 approved 2026-12-13); next: stage 3 (tasks) |
 | A | Phase A (MVP) | TI-01 to TI-05, TI-10 to TI-12, TI-30, TI-31, TI-32 (email), TI-40, TI-41, TI-42, TI-43 | 1. Skeleton: sources, fetch runs, raw items, health page. 2. Connectors: KEV -> EPSS -> cvelistV5 -> Vulnrichment -> OSV/GHSA/Packagist -> NVD -> CIRCL -> EUVD -> VulnCheck KEV. 3. Scoring, assets and watch rules, Reverb dashboard, email alerts | Not started |
 | B | Phase B | TI-13, TI-20 (advisories, news), TI-24, TI-45 | Exploit/PoC, vendor and government RSS, MY/SG scrapers, Tier 2 news RSS, curated items | Not started |
 | C | Phase C | TI-20 (IOCs, ransomware, breaches), TI-21, TI-22, TI-23, TI-32 (Slack/Telegram/webhook), TI-33, TI-44 | IOC feeds plus warninglists, ransomware and breaches, ATT&CK mapping, Slack/Telegram/webhook alerts, STIX export | Not started |

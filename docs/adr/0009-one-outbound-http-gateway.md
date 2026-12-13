@@ -1,6 +1,6 @@
 # ADR 0009: One outbound HTTP gateway for fetches and webhooks
 
-Date: 2026-12-13   Status: Proposed (owner to approve; stage 2, specs/001-core/DESIGN.md)
+Date: 2026-12-13   Status: Accepted (owner, 2026-12-13; stage 2, specs/001-core/DESIGN.md)
 
 ## Context
 TI-05 requires HTTPS only, a host allowlist, response-size limits and an SSRF guard on every outbound
@@ -16,8 +16,8 @@ from logs. An arch test forbids `Http::` elsewhere in `app/`.
 
 ## Consequences
 One place to test and review SSRF defences. Sources that redirect must be configured with their final
-URL. Slack and Telegram delivery use the same gateway (no notification-channel packages, subject to the
-DESIGN §9 question).
+URL. Slack and Telegram delivery use the same gateway, with no notification-channel packages (owner
+decision 2026-12-13, DESIGN §9).
 
 ## Alternatives considered
 - Checks inside each connector: easy to forget one; a single bypass is an SSRF.
