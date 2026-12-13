@@ -5,13 +5,15 @@
 #   - score must equal likelihood * impact
 # Dates are YYYY-MM-DD. Status: open | treating | treated | accepted | closed.
 # Treatment: avoid | reduce | transfer | accept.
-# The 2099-01-01 dates below are placeholders so a fresh install passes the gate: replace them
-# with real dates at stage 0 (the gate prints a warning while any placeholder date remains).
+# Stage 0 (2026-12-13): R-1 to R-3 are the kit's seed entries; R-4 to R-13 are the first ten
+# app risks, from MASTER.md section 7 (STRIDE threats) and section 10 (open items).
+# Entries scoring >= 12 (R-1, R-2, R-4, R-5, R-8) were accepted by the risk acceptor at stage 0
+# approval (2026-12-13) until 2027-03-13, while their treatments are built.
 version: 1
 plan:
   appetite: 12            # scores at or above this must be treated or accepted
   max_acceptance_days: 90 # for scores of 15 and more
-  acceptor: "<name or role>"
+  acceptor: "repo owner"
 risks:
   - id: R-1
     title: Laravel tables reachable through the Supabase Data API
@@ -22,14 +24,16 @@ risks:
     impact: 5
     score: 15
     treatment: reduce
-    owner: "<name>"
-    due: "2099-01-01"
+    owner: "repo owner"
+    due: "2027-03-13"
     status: treating
-    review_by: "2099-01-01"
+    review_by: "2027-01-13"
     residual: 3
-    accepted_by: "<name>"         # remove once treated; needed while open at score >= appetite
-    accepted_until: "2099-01-01"
-    notes: Data API off, schema laravel, default grants revoked (rules/supabase.md, prompt SB2).
+    accepted_by: "repo owner"
+    accepted_until: "2027-03-13"
+    notes: >-
+      Not live yet (SQLite). threat-intel-dev was created with the Data API off and SSL enforced;
+      schema laravel and revoked default grants follow in prompt SB2 (rules/supabase.md).
   - id: R-2
     title: Free Supabase plan has no automatic backups
     type: continuity
@@ -39,26 +43,205 @@ risks:
     impact: 4
     score: 12
     treatment: reduce
-    owner: "<name>"
-    due: "2099-01-01"
+    owner: "repo owner"
+    due: "2027-03-13"
     status: treating
-    review_by: "2099-01-01"
+    review_by: "2027-01-13"
     residual: 4
-    accepted_by: "<name>"
-    accepted_until: "2099-01-01"
-    notes: Weekly supabase db dump to off-site storage plus a restore test (CONTINUITY.md).
+    accepted_by: "repo owner"
+    accepted_until: "2027-03-13"
+    notes: Weekly dump to off-site storage plus a restore test (CONTINUITY.md), set up with the SB prompts.
   - id: R-3
-    title: AI-generated code invents APIs or packages
+    title: AI-generated code invents APIs, endpoints, field names or packages
     type: ai
     source: brief
-    links: [docs/ai/AI-USE-POLICY.md]
+    links: [docs/ai/AI-USE-POLICY.md, MASTER.md section 10]
     likelihood: 3
     impact: 3
     score: 9
     treatment: reduce
-    owner: "<name>"
+    owner: "repo owner"
     due: ""
     status: treated
-    review_by: "2099-01-01"
+    review_by: "2027-01-13"
     residual: 3
-    notes: Boost search-docs, PHPStan level 8, composer/npm installs always ask.
+    notes: >-
+      Boost search-docs, PHPStan level 8, installs always ask; [K]/[?] source details are
+      test-fetched by the owner before use; connector tests run on recorded fixtures.
+  - id: R-4
+    title: Feed poisoning or a hijacked source injects false or malicious records
+    type: security
+    source: brief
+    links: [TI-04, TI-05, TI-21, MASTER.md section 7]
+    likelihood: 3
+    impact: 4
+    score: 12
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 6
+    accepted_by: "repo owner"
+    accepted_until: "2027-03-13"
+    notes: >-
+      Schema validation, volume anomaly check (5x / 0.2x of the 7-day median), keep earlier data
+      on failure, per-source kill switch, warninglist filtering, provenance per field.
+  - id: R-5
+    title: Stored XSS from feed text (CVE descriptions, titles, RSS summaries)
+    type: security
+    source: brief
+    links: [TI-23, MASTER.md section 7]
+    likelihood: 3
+    impact: 4
+    score: 12
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 4
+    accepted_by: "repo owner"
+    accepted_until: "2027-03-13"
+    notes: >-
+      Escaped Blade output only (no {!! !!} on feed data), Markdown with HTML disabled, strict CSP,
+      defang component; Pest tests with script payloads in fixtures.
+  - id: R-6
+    title: SSRF through source URLs, webhook targets or redirects
+    type: security
+    source: brief
+    links: [TI-05, MASTER.md section 7]
+    likelihood: 2
+    impact: 4
+    score: 8
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 2
+    notes: >-
+      HTTPS only, host allowlist, response-size limits, SSRF guard (cboxdk/laravel-ssrf, to be
+      approved) checked on save and at send time; no redirects; tests for metadata IPs and rebinding.
+  - id: R-7
+    title: Malicious proof-of-concept code downloaded or executed
+    type: security
+    source: brief
+    links: [TI-13, TI-22, MASTER.md section 7]
+    likelihood: 2
+    impact: 5
+    score: 10
+    treatment: avoid
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 2
+    notes: >-
+      PoC repositories are stored as metadata and links only, labelled "unverified PoC", never
+      cloned, downloaded or run; the same "never visit" rule covers IOCs (TI-22).
+  - id: R-8
+    title: TLP leak through notifications, exports, enrichment or broadcasts
+    type: security
+    source: brief
+    links: [TI-30, TI-32, TI-40, TI-44, MASTER.md section 6]
+    likelihood: 3
+    impact: 4
+    score: 12
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 4
+    accepted_by: "repo owner"
+    accepted_until: "2027-03-13"
+    notes: >-
+      One ABAC decision path for view, notify, export and enrich; RED never notified or exported;
+      broadcasts carry IDs only; matrix tests per TLP level and per channel.
+  - id: R-9
+    title: Theft or leak of feed API keys (NVD, abuse.ch, OTX, VulnCheck)
+    type: security
+    source: brief
+    links: [TI-43, MASTER.md section 7]
+    likelihood: 2
+    impact: 3
+    score: 6
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 2
+    notes: >-
+      Keys only in .env (unreadable to Claude by hook) or encrypted write-only settings; HTTP log
+      redaction; never broadcast; gitleaks and secret scanning in CI; keys are free and revocable.
+  - id: R-10
+    title: WebSocket (Reverb) private-channel authorisation bypass
+    type: security
+    source: brief
+    links: [TI-30, TI-53, MASTER.md section 7]
+    likelihood: 2
+    impact: 4
+    score: 8
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 2
+    notes: ABAC check in every channel callback, default deny; tests for guest, other tenant and lower TLP clearance.
+  - id: R-11
+    title: Breach of a source licence (non-commercial terms, attribution, news full text, redistribution)
+    type: supplier
+    source: brief
+    links: [TI-24, TI-41, TI-42, TI-45, MASTER.md section 3]
+    likelihood: 3
+    impact: 3
+    score: 9
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 3
+    notes: >-
+      Licence record per source, attribution shown, export blocked where forbidden, news stored as
+      headline + link + own-words summary, LinkedIn as curated link-outs only, APP_COMMERCIAL=false.
+  - id: R-12
+    title: Source details marked [K] or [?] are wrong (NVD limits, CISA and MyCERT RSS URLs, EUVD licence, Cyber Security News feed, Wordfence and OpenCVE terms)
+    type: project
+    source: brief
+    links: [MASTER.md section 10]
+    likelihood: 4
+    impact: 2
+    score: 8
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-01-31"
+    status: open
+    review_by: "2027-01-13"
+    residual: 2
+    notes: >-
+      Each item is test-fetched with a one-off check command the owner runs before its connector
+      task starts; nothing is built on an unverified endpoint or term. Stage 0 decisions: NVD limits,
+      CISA/MyCERT RSS and the Cyber Security News feed get check commands; MyCERT is scraped only if
+      its robots.txt and terms allow it; EUVD is ingested with ENISA credit and export blocked until
+      terms are found; Wordfence and OpenCVE are deferred (not in MASTER.md section 3).
+  - id: R-13
+    title: An upstream source changes or stops (NVD enrichment triage, CISA RSS retirement, CVE programme funding) and ingestion degrades silently
+    type: continuity
+    source: brief
+    links: [TI-04, TI-10, TI-43]
+    likelihood: 3
+    impact: 3
+    score: 9
+    treatment: reduce
+    owner: "repo owner"
+    due: "2027-03-13"
+    status: open
+    review_by: "2027-01-13"
+    residual: 3
+    notes: >-
+      Multiple sources per field (cvelistV5, Vulnrichment, OSV/GHSA alongside NVD; KEV JSON plus the
+      GitHub mirror); per-source health with lag and error rate; failed runs alert admins.
