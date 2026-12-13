@@ -12,6 +12,7 @@ Covers SSDF PS.2/PS.3 and the PW.10 draft practice (reliable updates), 12207 tra
 - [ ] No open P0/P1 vulnerabilities past SLA (docs/security/VULN-MGMT.md)
 - [ ] Migrations: each is additive or has a tested `down()`, or a written forward-fix plan; large-table changes checked for locking
 - [ ] Rollback plan written below and **tried at least once** on staging (previous release + `migrate:rollback --step=N` by a human, or restore)
+- [ ] Placeholder contact details replaced with real values (PROMPTS.md G4): `public/.well-known/security.txt` has no `OWNER/REPO` or `your-domain.example` in `Contact`/`Canonical`, and `SECURITY.md` has no `security@your-domain.example`, `your-domain.example` or `<...>` placeholders (`bash .github/scripts/docs-lint.sh` prints no "example values" warning)
 - [ ] `public/.well-known/security.txt` `Expires` is more than 30 days away
 - [ ] CHANGELOG updated; support-period statement current (SECURITY.md) if the CRA applies
 - [ ] Backup taken right before deploy (docs/ops/CONTINUITY.md)

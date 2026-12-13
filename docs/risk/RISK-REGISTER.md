@@ -46,7 +46,7 @@ R-14 to R-16 were added at stage 2 from the spec's candidate risks (specs/001-co
 | R-2 | Free Supabase plan has no automatic backups | continuity | brief | CONTINUITY.md | 3 | 4 | 12 | reduce | repo owner | 2027-03-13 | treating | 2027-01-13 | 4 |
 | R-3 | AI-generated code invents APIs, endpoints, fields or packages | ai | brief | AI-USE-POLICY.md, MASTER §10 | 3 | 3 | 9 | reduce | repo owner | | treated | 2027-01-13 | 3 |
 | R-4 | Feed poisoning or hijacked source | security | brief | TI-04, TI-05, TI-21 | 3 | 4 | 12 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 6 |
-| R-5 | Stored XSS from feed text | security | brief | TI-23 | 3 | 4 | 12 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 4 |
+| R-5 | Stored XSS from feed text | security | brief | TI-23, ADR-0012, 001-T2 | 3 | 4 | 12 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 4 |
 | R-6 | SSRF through source URLs, webhooks or redirects | security | brief | TI-05 | 2 | 4 | 8 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 2 |
 | R-7 | Malicious PoC downloaded or executed | security | brief | TI-13, TI-22 | 2 | 5 | 10 | avoid | repo owner | 2027-03-13 | open | 2027-01-13 | 2 |
 | R-8 | TLP leak via notifications, exports, enrichment or broadcasts | security | brief | TI-30, TI-32, TI-40, TI-44 | 3 | 4 | 12 | reduce | repo owner | 2027-03-13 | open | 2027-01-13 | 4 |

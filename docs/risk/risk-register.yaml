@@ -93,7 +93,7 @@ risks:
     title: Stored XSS from feed text (CVE descriptions, titles, RSS summaries)
     type: security
     source: brief
-    links: [TI-23, MASTER.md section 7]
+    links: [TI-23, MASTER.md section 7, ADR-0012, 001-T2]
     likelihood: 3
     impact: 4
     score: 12
@@ -106,7 +106,8 @@ risks:
     accepted_by: "repo owner"
     accepted_until: "2027-03-13"
     notes: >-
-      Escaped Blade output only (no {!! !!} on feed data), Markdown with HTML disabled, strict CSP,
+      Escaped Blade output only (no {!! !!} on feed data), Markdown with raw HTML escaped and links
+      sanitised (curated summaries only), strict nonce-based CSP (ADR-0012, DESIGN 5.2, TASKS T04),
       defang component; Pest tests with script payloads in fixtures.
   - id: R-6
     title: SSRF through source URLs, webhook targets or redirects

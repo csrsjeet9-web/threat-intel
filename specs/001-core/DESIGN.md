@@ -6,6 +6,8 @@ This is the stage 2 design that MASTER-PROMPT S2 calls `docs/DESIGN.md` (BRIEF �
 requirement: every table, value and rule traces to a SPEC AC, a SPEC decision (Q-n) or MASTER.
 The decisions the spec left for design (Q-11, Q-13, Q-15, Q-24) were approved by the owner on
 2026-12-13 as written and are recorded in ADR-0001, ADR-0002 and ADR-0010 (all ADRs 0001-0010 Accepted).
+Amended 2026-12-13 at stage 3 with the owner's answers (TASKS.md "Stage 3 decisions"): §1.4
+`attack_techniques` source, §5.2 CSP and Markdown, §8, §11 (ADR-0011, ADR-0012) and §12 (changes from §3).
 
 Installed versions used (composer.json): Laravel 13, Livewire 4, Flux 2, Filament 5.12, Pennant 1.28,
 Fortify 1.45, Pest 5. The kit's ABAC module (`app/Authorization`) and admin panel (`app/Admin`) are
@@ -138,7 +140,7 @@ Dashboard index on every item table: (`tenant_id`, `tlp`, `base_priority`, `modi
 | threat_reports | (shared) + external_id, kind string(16) (`gov_alert`, `research`, `news`), title string(500), url string(2048), published_at | | | unique (source_id, external_id) | News: title, link, date only (TI-24); no summary column is filled automatically |
 | ransomware_victims | (shared) + external_id, group_name string(255), victim_name string(255), country char(2), sector string(100), published_at | | | unique (source_id, external_id) | Personal data possible (DPIA) |
 | breaches | (shared) + external_id (HIBP `Name`), title string(255), domain string(253), breach_date date, pwn_count unsignedBigInteger, data_classes json | | | unique (source_id, external_id) | |
-| attack_techniques | id, technique_id string(16) unique, name, tactic | | | | |
+| attack_techniques | id, technique_id string(16) unique, name, tactic | | | | Filled from the MITRE ATT&CK catalogue source (official STIX data on GitHub), with its licence record (ADR-0011); if its terms do not allow this use, only technique ids are kept (name, tactic null) |
 | item_attack_technique | attack_technique_id FK cascade, item_type string(32), item_id unsignedBigInteger | | | unique (attack_technique_id, item_type, item_id) | Morph pivot (ADR-0007) |
 | curated_items | (shared; source_id null) + url string(2048), title string(255), summary text, admiralty_reliability char(1), created_by FK users restrict | | | | TI-45; the only place an own-words summary is stored (TI-24, Q-14) |
 
@@ -465,6 +467,19 @@ With `ABAC_TENANCY=true` the names become `tenants.{tenantId}.feed.clear-green` 
 also checks the tenant guard. Reverb: `allowed_origins` = the app URL (V4.4.2); WSS in production (V4.4.1);
 `/broadcasting/auth` behind `auth` (V4.4.4).
 
+### 5.2 Content-Security-Policy and Markdown (ADR-0012, stage 3 decision Q-S3-6)
+Defence in depth behind escaped output (TI-23.2, R-5). No package.
+
+| Item | Rule |
+|---|---|
+| Middleware | `App\Http\Middleware\ContentSecurityPolicy` on the web group and the Filament panel; per-request nonce with `Vite::useCspNonce()`, shared with Livewire and Filament |
+| `script-src` | `'self' 'nonce-…'`; never `'unsafe-inline'` or `'unsafe-eval'` |
+| Livewire | `config/livewire.php` `csp_safe => true` (Livewire 4 CSP-safe mode); Alpine expressions stay CSP-safe |
+| Other directives | `object-src 'none'`, `base-uri 'self'`, `frame-ancestors 'none'`, `form-action 'self'`, `connect-src 'self'` + the Reverb WSS origin (config) |
+| Styles | `<style>` elements by nonce; whether Flux or Filament need `style-src-attr 'unsafe-inline'` is checked in the browser in TASKS T04 and recorded in §12 |
+| Horizon | `Horizon::cspNonce()` with the same nonce (TASKS T42) |
+| Markdown | Only curated summaries (TI-45) are rendered as Markdown, through `App\Support\SafeMarkdown`: `Str::markdown(..., ['html_input' => 'escape', 'allow_unsafe_links' => false])`, links limited to http/https with `rel="noopener noreferrer nofollow"`. Feed text is never rendered as Markdown |
+
 ## 6. Filament resources (admin panel)
 | Resource / page | Shows / does | Permission |
 |---|---|---|
@@ -554,7 +569,7 @@ oversize payload; `Http::preventStrayRequests()` in every connector test.
 | Threat | Mitigation in code | Test |
 |---|---|---|
 | 001-T1 feed poisoning | schema + volume checks in `FetchSourceJob`; per-source disable; provenance | TI-04.1, TI-04.2, TI-21 |
-| 001-T2 stored XSS | Blade `{{ }}`/`x-text` only; ids-only broadcasts; mail templates escape | TI-23.2 |
+| 001-T2 stored XSS | Blade `{{ }}`/`x-text` only; ids-only broadcasts; mail templates escape; strict nonce CSP and safe Markdown (§5.2, ADR-0012) | TI-23.2, CSP and SafeMarkdown tests (TASKS T04) |
 | 001-T3 SSRF via source URL / redirect / rebinding | `OutboundHttp` (allowlist, SSRF guard with IP pinning, no redirects) | TI-05.1-05.4 |
 | 001-T4 SSRF via webhook URL | same gateway, webhook allowlist, check on save and before send | TI-32.4 |
 | 001-T5 malicious PoC | no fetch of `exploits.url`; label | TI-13 |
@@ -581,6 +596,7 @@ Only those MASTER §4 names, each proposed and approved before its install task:
 | Laravel HTTP client | thin clients for NVD, OSV, MISP | built in |
 | laravel-echo + pusher-js (npm) | browser side of Reverb (MASTER §4 "Echo"; pusher-js is Echo's Reverb transport, approved 2026-12-13) | to install in the Reverb task |
 | filament/filament, laravel/pennant | admin, flags | installed |
+| (none) for CSP and Markdown | §5.2: a small middleware; `Str::markdown` (league/commonmark ships with Laravel) | no new package (ADR-0012) |
 
 ### Decisions (owner, 2026-12-13; these were the open library questions)
 1. `pusher-js` (npm): approved, installed with laravel-echo in the Reverb task.
@@ -612,3 +628,21 @@ Only those MASTER §4 names, each proposed and approved before its install task:
 - docs/adr/0008-source-management-in-filament.md
 - docs/adr/0009-one-outbound-http-gateway.md
 - docs/adr/0010-field-limits-and-retention.md
+- docs/adr/0011-mitre-attack-catalogue-source.md (stage 3)
+- docs/adr/0012-strict-csp-and-safe-markdown.md (stage 3)
+
+## 12. Changes accepted at stage 3 (owner, 2026-12-13)
+Where TASKS.md differs from §3 or adds to this design. Accepted with the stage 3 task list.
+
+| Change | Instead of | Why |
+|---|---|---|
+| One migration per task (e.g. `create_kev_entries_table`, `create_advisories_table`, `create_exploits_table`, `create_alerts_table`) | §3's one migration per area (`create_vulnerability_tables` holds only `vulnerabilities`, `vulnerability_aliases`, `vulnerability_metrics`) | Keeps each task under ~300 lines; still additive (TI-54) |
+| The TI-23.2 test is three tests: `TI-23.2 escapes script in pages`, `... in broadcasts`, `... in notifications` | §7's single test name | Each lands with the task that builds its output path |
+| Pipeline tasks T12-T16 use a test-only `tests/Support/FakeSourceConnector` | real source fixtures from the first task | The pipeline is built before the first connector; real fixtures start with CISA KEV (T23) |
+| Social and trending items (cvemon, Mastodon) store link + date + the CVE IDs found, with the CVE ID as the title; no post text | — (not specified) | Q-S3-2; keeps the Q-14 licence decision (TI-24) |
+| Cisco uses its public security advisory RSS | MASTER §3 #14 "openVuln" API | Q-S3-3; no OAuth credentials to manage |
+| Bluesky Jetstream is deferred, out of the core; no WSS through `OutboundHttp` | MASTER §3 Tier 2 | Q-S3-1; TI-05.1 HTTPS only; listed under "Deferred" in docs/ROADMAP.md |
+| MITRE ATT&CK catalogue source | — (§1.4 had no source) | Q-S3-4, ADR-0011 |
+| Strict CSP and safe Markdown | — | Q-S3-6, ADR-0012, §5.2 |
+
+`style-src-attr` result from TASKS T04: _to be recorded when T04 runs._

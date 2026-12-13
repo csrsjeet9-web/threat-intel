@@ -10,16 +10,22 @@ Status values: Not started | In progress (stage N) | Done.
 | # | Item | IDs | Contents (MASTER §8) | Status |
 |---|---|---|---|---|
 | 0 | Brief and environment | - | BRIEF.md, APPLICABILITY.md, risk register opened, this roadmap | Done (approved 2026-12-13) |
-| 1 | Core spec, design, tasks | TI-01 to TI-56 | `specs/001-core/SPEC.md` from MASTER §2 (kit path, owner decision 2026-12-13); DESIGN.md (schema first), THREATS.md, risk register; TASKS.md with one task per connector and recorded fixtures | In progress: stages 0-2 done (spec approved 2026-12-13; design, THREATS.md, DPIA lite, risks R-14 to R-16 and ADRs 0001-0010 approved 2026-12-13); next: stage 3 (tasks) |
+| 1 | Core spec, design, tasks | TI-01 to TI-56 | `specs/001-core/SPEC.md` from MASTER §2 (kit path, owner decision 2026-12-13); DESIGN.md (schema first), THREATS.md, risk register; TASKS.md with one task per connector and recorded fixtures | In progress: stages 0-2 done (spec approved 2026-12-13; design, THREATS.md, DPIA lite, risks R-14 to R-16 and ADRs 0001-0010 approved 2026-12-13); stage 3 done: `specs/001-core/TASKS.md` approved 2026-12-13 (86 tasks, ADR-0011 and ADR-0012); next: E0 (module skeleton), then stage 4 task T01 |
 | A | Phase A (MVP) | TI-01 to TI-05, TI-10 to TI-12, TI-30, TI-31, TI-32 (email), TI-40, TI-41, TI-42, TI-43 | 1. Skeleton: sources, fetch runs, raw items, health page. 2. Connectors: KEV -> EPSS -> cvelistV5 -> Vulnrichment -> OSV/GHSA/Packagist -> NVD -> CIRCL -> EUVD -> VulnCheck KEV. 3. Scoring, assets and watch rules, Reverb dashboard, email alerts | Not started |
 | B | Phase B | TI-13, TI-20 (advisories, news), TI-24, TI-45 | Exploit/PoC, vendor and government RSS, MY/SG scrapers, Tier 2 news RSS, curated items | Not started |
 | C | Phase C | TI-20 (IOCs, ransomware, breaches), TI-21, TI-22, TI-23, TI-32 (Slack/Telegram/webhook), TI-33, TI-44 | IOC feeds plus warninglists, ransomware and breaches, ATT&CK mapping, Slack/Telegram/webhook alerts, STIX export | Not started |
 
 Notes:
-- The phase-to-ID mapping above is my reading of MASTER §8; the binding mapping is decided in
-  TASKS.md at stage 3. TI-22, TI-23, TI-33 and TI-40 apply from the first screen that shows feed data,
+- The phase-to-ID mapping above is my reading of MASTER §8; the binding mapping is in
+  `specs/001-core/TASKS.md` (approved 2026-12-13): for example triage (TI-33) is in phase B and TLP
+  change (TI-40.5) in phase C. TI-22, TI-23, TI-33 and TI-40 apply from the first screen that shows feed data,
   so their tests start in phase A even where the feature that most needs them is in B or C.
 - Stages 5-9 (verify, review, PR/CI, release with SBOM, operate) run per phase.
+
+## Deferred (out of the core)
+| Item | From | Why | Decided |
+|---|---|---|---|
+| Bluesky Jetstream (CVE-ID filter) | MASTER §3 Tier 2 | It is a WebSocket stream; the core allows only HTTPS outbound requests (TI-05.1) and no WSS through the gateway | owner, 2026-12-13 (stage 3, Q-S3-1; TASKS.md T67) |
 
 ## Modules (after the core; one at a time, each behind its own Pennant flag)
 | # | Item | ID prefix | Contents | When (MASTER §8.6) | Status |
