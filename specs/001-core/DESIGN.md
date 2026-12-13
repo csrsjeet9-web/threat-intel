@@ -8,6 +8,8 @@ The decisions the spec left for design (Q-11, Q-13, Q-15, Q-24) were approved by
 2026-12-13 as written and are recorded in ADR-0001, ADR-0002 and ADR-0010 (all ADRs 0001-0010 Accepted).
 Amended 2026-12-13 at stage 3 with the owner's answers (TASKS.md "Stage 3 decisions"): §1.4
 `attack_techniques` source, §5.2 CSP and Markdown, §8, §11 (ADR-0011, ADR-0012) and §12 (changes from §3).
+Amended 2026-12-13 at E0 (module-ready, MASTER §8.6), approved by the owner: §13 Modules (ADR-0013),
+§3 Pennant and arch-test rows, §7 TI-50 to TI-53 rows, §11.
 
 Installed versions used (composer.json): Laravel 13, Livewire 4, Flux 2, Filament 5.12, Pennant 1.28,
 Fortify 1.45, Pest 5. The kit's ABAC module (`app/Authorization`) and admin panel (`app/Admin`) are
@@ -330,8 +332,9 @@ per-source cursor: one catch-up fetch per source, not one per missed interval.
 | Jobs / commands | `app/Jobs/*`, `app/Console/Commands/{DispatchDueSources,ReleaseHeldAlerts,SendDigest,EnsurePartitions}.php`, `routes/console.php` schedule | §2.2 |
 | Admin (Filament) | `app/Admin/Filament/Resources/Sources/*`, `.../WebhookAllowedHosts/*`, `app/Admin/Filament/Widgets/SourceHealth.php`, `config/admin-panel.php` (permissions, roles, Integrations secret fields) | §6, ADR-0008 |
 | Config | `config/sources.php`, `config/scoring.php`, `config/limits.php`, `config/horizon.php`, `config/reverb.php` | TI-56 |
-| Pennant | `app/Features/*` per module | TI-52 |
-| Arch tests | `tests/Unit/ArchTest.php` | TI-50/51: modules use only contracts/events; connectors do not use `Http::`; no `{!! !!}` on feed fields |
+| Pennant | `app/Features/*` per module; module flags declared in `config('admin-panel.features')` | TI-52, §13.2 |
+| Modules | `app/Core/Modules/{ModuleServiceProvider,ModuleRegistry}.php`, `module:<name>` middleware, `app/Console/Commands/MakeTiModule.php`, `stubs/ti-module/*` | TI-50, TI-52, TI-53, §13 |
+| Arch tests | `tests/Unit/ArchTest.php` | TI-50/51: modules use only the §13.4 allowlist; connectors do not use `Http::`; no `{!! !!}` on feed fields |
 
 ## 4. Scoring and the values left for design
 
@@ -557,10 +560,11 @@ oversize payload; `Http::preventStrayRequests()` in every connector test.
 | TI-44.1 | tests/Feature/Export/StixExportTest.php | `TI-44.1 intel lead exports a STIX 2.1 bundle within rights`, `TI-44.1 viewer and analyst are denied` |
 | TI-44.2 | same | `TI-44.2 includes AMBER only with an approval and audits it`, `TI-44.2 never exports AMBER+STRICT or RED` |
 | TI-45 | tests/Feature/Curated/CuratedItemTest.php | `TI-45 analyst adds a curated item`, `TI-45 viewer cannot`, `TI-45 rejects non-http(s) links` |
-| TI-50 | tests/Unit/ArchTest.php | `TI-50 modules depend only on core contracts and events` |
-| TI-51 | tests/Unit/ArchTest.php | `TI-51 contracts and events exist and declare VERSION` |
-| TI-52 | tests/Feature/Modules/FeatureFlagTest.php | `TI-52 a disabled module registers no routes, menus, jobs or channels` |
-| TI-53 | tests/Feature/Modules/AbacRegistrationTest.php | `TI-53 an unregistered action is denied` |
+| TI-50 | tests/Unit/ArchTest.php | `TI-50 modules depend only on core contracts and events` (over `App\Modules` and `Tests\Support\Modules`, §13.4) |
+| TI-50 | tests/Feature/Modules/MakeTiModuleTest.php | `TI-50 make:ti-module creates the full skeleton`, `TI-50 the generated module passes the module arch rule and boots behind its flag, off by default`, `TI-50 the generated MODULE.md has every template section`, `TI-50 make:ti-module refuses an existing or invalid name` |
+| TI-51 | tests/Unit/ArchTest.php | `TI-51 contracts and events exist and declare VERSION`, `TI-51 events declare VERSION and contracts follow MAJOR.MINOR` |
+| TI-52 | tests/Feature/Modules/FeatureFlagTest.php | `TI-52 a disabled module registers no routes, menus, jobs or channels`, `TI-52 an enabled module registers them`, `TI-52 a module switched off for a tenant answers 404 and its queued job is dropped` |
+| TI-53 | tests/Feature/Modules/AbacRegistrationTest.php | `TI-53 an unregistered action is denied`, `TI-53 a module's policies are merged and its resource type appears in the policy simulator`, `TI-53 the simulator explains a default deny for a module action` |
 | TI-54 | tests/Unit/MigrationsTest.php | `TI-54 no migration after the baseline drops or renames a column` |
 | TI-55 | CI (`ci.yml` runs the whole suite) | checked at review |
 | TI-56 | tests/Feature/Config/SettingsAsDataTest.php | `TI-56 scoring weights and source intervals come from config or data` |
@@ -630,6 +634,7 @@ Only those MASTER §4 names, each proposed and approved before its install task:
 - docs/adr/0010-field-limits-and-retention.md
 - docs/adr/0011-mitre-attack-catalogue-source.md (stage 3)
 - docs/adr/0012-strict-csp-and-safe-markdown.md (stage 3)
+- docs/adr/0013-module-structure-and-flag-gating.md (E0)
 
 ## 12. Changes accepted at stage 3 (owner, 2026-12-13)
 Where TASKS.md differs from §3 or adds to this design. Accepted with the stage 3 task list.
@@ -646,3 +651,96 @@ Where TASKS.md differs from §3 or adds to this design. Accepted with the stage 
 | Strict CSP and safe Markdown | — | Q-S3-6, ADR-0012, §5.2 |
 
 `style-src-attr` result from TASKS T04: _to be recorded when T04 runs._
+
+## 13. Modules (E0, approved by the owner 2026-12-13, ADR-0013)
+Makes the core module-ready (MASTER §8.6 E0) for TI-50 to TI-56. It adds no requirement beyond MASTER
+§11; it fixes how those rules are met. Built in TASKS T01, T02, T02a and T03a.
+
+### 13.1 Layout of a module (TI-50)
+| Path | Holds | Loaded |
+|---|---|---|
+| `app/Modules/<Name>/<Name>ServiceProvider.php` | extends `App\Core\Modules\ModuleServiceProvider`; declares `name()` (kebab-case key), `flag()` (Pennant flag name, `module-<name>`), `idPrefix()` (TI-55, e.g. `TV`) | always registered; boots its parts only as §13.2 says |
+| `app/Modules/<Name>/MODULE.md` | from `docs/modules/_template/MODULE.md` | - |
+| `app/Modules/<Name>/config/<name>.php` | module settings (TI-56), merged as config key `<name>` | always |
+| `app/Modules/<Name>/database/migrations/` | additive migrations only (TI-54) | **always**, whatever the flag (§13.2) |
+| `app/Modules/<Name>/routes/web.php` | named routes `<name>.*`, wrapped in `module:<name>` middleware | only when the flag is on globally |
+| `app/Modules/<Name>/Livewire/` | Livewire components, namespace `<name>::` | only when on globally |
+| `app/Modules/<Name>/Filament/` | Filament resources, pages, widgets | only when on globally |
+| `app/Modules/<Name>/Policies/abac.php` | ABAC policies and resource types (§13.3) | always (policies for a disabled module only deny or are never reached) |
+| `app/Modules/<Name>/{Models,Actions,Jobs,Listeners}/` | optional, module-local | - |
+| `tests/Modules/<Name>/` | the module's Pest tests (namespace `Tests\Modules\<Name>`) | default suite (TI-55: CI runs everything) |
+
+Tests live under `tests/`, not inside `app/Modules/<Name>/` as TI-50 lists them: the Pest/phpunit
+suites, `autoload-dev` and the test-writer hook all work on `tests/` (owner decision Q1, ADR-0013).
+`ModuleRegistry` lists the module providers from `config/modules.php` (`providers` list), so a module is
+added by one config line, never by editing core code.
+
+### 13.2 Flag gating (TI-52; owner decision Q2, ADR-0013)
+Each module has one Pennant flag declared in `config('admin-panel.features')` (default `false`) and
+toggled on the existing Feature flags page (`features.manage`), resolved user > tenant > global > default
+by `App\Admin\Features\FeatureFlags`.
+
+| Flag state | Routes | Menus / Filament | Livewire | Jobs and schedule | Channels |
+|---|---|---|---|---|---|
+| Off globally (environment) | not registered | not registered | not registered | schedule entries not registered; a queued module job is dropped in `handle()` | not registered |
+| On globally, off for the tenant or user | registered; `module:<name>` middleware answers **404** | hidden for that user | component mount answers 404 | job checks the flag for its scope and is dropped | callback denies |
+| On | registered | shown (subject to ABAC and AdminGate) | yes | runs | callback runs its ABAC check |
+
+Routes are registered at boot, before the user or tenant is known, so a tenant-level "off" cannot remove
+routes; it hides them behind a 404 instead. A global "off" removes everything. Migrations always run,
+whatever the flag (owner decision Q3), so switching a module on needs no deploy (TI-56); they are
+additive only (TI-54, T03 guard covers `app/Modules/*/database/migrations` too).
+
+### 13.3 ABAC registration (TI-53)
+- The provider merges `Policies/abac.php` (same shape as `config/abac.php` `policies`) into the policy
+  repository, and registers its `ProtectedResource` models' morph aliases. The kit simulator lists
+  resource types from the morph map (`App\Admin\AccessControl\Simulator::resourceTypes()`), so a
+  registered module appears there with no simulator change.
+- An action with no allow policy is denied (kit decision order, step 7). Module policies cannot weaken
+  the core's deny policies (deny wins).
+- `php artisan abac:validate` (CI, T10) validates merged module policies too.
+
+### 13.4 Module boundary (TI-50 arch rule)
+`App\Modules` (and the test-only `Tests\Support\Modules`, so the rule is proven before a real module
+exists) may use, from the app:
+- `App\Core\Contracts\*`, `App\Core\Events\*`, `App\Core\Modules\ModuleServiceProvider`;
+- the value objects in contract signatures: `App\Core\Sources\{Cursor,RawBatch,RawPayload,Licence}`,
+  `App\Core\Records\*`;
+- the kit's public ABAC API: `App\Authorization\Contracts\*`, `App\Authorization\Concerns\*`;
+- `App\Models\User`.
+
+Nothing else from `App\Core`, `App\Actions`, `App\Jobs`, `App\Livewire`, `App\Admin` or `App\Models`.
+Laravel, Livewire, Filament and Pennant are allowed. Core items are referenced by morph alias and id
+(ADR-0007) and reached through events.
+
+### 13.5 Contracts, events and versioning (TI-51)
+| Contract | Main method (final signatures fixed in T01 and recorded here) | First core user |
+|---|---|---|
+| `SourceConnector` | §2.1 | T12, T23 |
+| `Enricher` | `enrich(ItemRef $item): void` | T76 |
+| `Scorer` | `score(ItemRef $item): ScoreResult` | T36 |
+| `Matcher` | `match(ItemRef $item): iterable<MatchResult>` | T48 |
+| `Notifier` | `send(Alert $alert, AlertTarget $target): void` | T49, T82 |
+| `Exporter` | `export(iterable<ItemRef> $items, AccessSubject $as): ExportResult` | T85 |
+| `Importer` | `import(ImportSource $source): ImportResult` (no core implementation; TVM) | - |
+| `DashboardWidget` | `key(): string`, `render(AccessSubject $as): View` | T39 |
+
+Events (`ItemPublished`, `ItemRescored`, `AlertRaised`, `TriageChanged`, `AssetChanged`, `FindingOpened`,
+`FindingClosed`) carry ids and scalars only (ADR-0006).
+
+Versioning:
+- Every contract and event declares `public const VERSION = 'MAJOR.MINOR'` (start `1.0`).
+- An additive change (a new optional method in a new interface, a new optional event field) is a MINOR
+  bump.
+- A breaking change (changed or removed method, signature, or event field) is a MAJOR bump. It needs an
+  ADR, and the old version is kept, marked `@deprecated` with the ADR number, for one release; it is
+  removed in the release after (CHANGELOG notes both).
+- Each MODULE.md records the contract and event versions it was built against.
+
+### 13.6 Generator (TI-50)
+`php artisan make:ti-module <Name> --no-interaction` creates the §13.1 skeleton from `stubs/ti-module/*`,
+a `tests/Modules/<Name>/` starter test, the flag entry instructions and the provider line for
+`config/modules.php` (printed, not written into core config). Its MODULE.md is
+`docs/modules/_template/MODULE.md` with `{{Name}}`, `{{name}}` and `{{PREFIX}}` filled in: the only
+template, no copy in `stubs/`. It refuses a name that is not StudlyCase or that already exists. The
+generated module is off by default and passes §13.4.

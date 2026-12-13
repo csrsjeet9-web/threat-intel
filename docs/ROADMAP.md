@@ -30,7 +30,7 @@ Notes:
 ## Modules (after the core; one at a time, each behind its own Pennant flag)
 | # | Item | ID prefix | Contents | When (MASTER §8.6) | Status |
 |---|---|---|---|---|---|
-| E0 | Module skeleton | TI-50 to TI-56 | `app/Modules/<Name>/` structure: service provider, migrations, routes, Livewire, Filament resources, policies, ABAC rules, config, tests, `MODULE.md`; extension contracts and domain events; Pennant flag per module | Right after stage 3 of the core | Not started |
+| E0 | Module skeleton | TI-50 to TI-56 | `app/Modules/<Name>/` structure: service provider, migrations, routes, Livewire, Filament resources, policies, ABAC rules, config, tests, `MODULE.md`; extension contracts and domain events; Pennant flag per module | Right after stage 3 of the core | Designed 2026-12-13 (DESIGN 001 §13, ADR-0013, `docs/modules/_template/MODULE.md`); built in T01, T02, T02a, T03, T03a |
 | E7 | Project skills | SK- (SK-01 to SK-06) | `ti-connector`, `ti-module`, `ti-security`, `ti-tvm-importer`, `ti-ai-guardrails`, built with skill-creator, prompt-only; vetting record in `docs/skills/REGISTER.md` | After the core, before the first module | Not started |
 | M1 | Threat and Vulnerability Management (E2) | TV- (TV-01 to TV-10) | Asset inventory, findings import, contextual score (SSVC), SLAs, workflow, ticketing, threat-informed re-scoring, VEX/SBOM, metrics, audit and evidence | Next after phase C | Not started |
 | M2 | AI threat intelligence (E4) | AI- (AI-01 to AI-10) | Summaries, extraction, clustering, "does this affect me?", RAG chat, trends, prioritisation assist, report drafting, detection content assist, translation; TLP-routed models, prompt-injection defences, evaluation | After TVM | Not started |
