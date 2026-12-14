@@ -27,6 +27,9 @@ use App\Admin\Monitoring\SystemInfo;
 use App\Admin\Settings\SettingsRepository;
 use App\Admin\Templates\TemplateAdmin;
 use App\Admin\Templates\TemplateRenderer;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Validated;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Event;
@@ -75,7 +78,11 @@ final class AdminServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->registerRoutes();
-        Event::subscribe(LoginSecurity::class);
+        // Class-string callables: LoginSecurity (and the encrypter behind SettingsRepository)
+        // is only built when an event fires, so the app boots without an APP_KEY.
+        Event::listen(Failed::class, [LoginSecurity::class, 'failed']);
+        Event::listen(Validated::class, [LoginSecurity::class, 'validated']);
+        Event::listen(Login::class, [LoginSecurity::class, 'login']);
 
         if ((bool) config('admin-panel.register_web_middleware', true)) {
             /** @var Router $router */
