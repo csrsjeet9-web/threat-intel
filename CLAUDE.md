@@ -1,10 +1,10 @@
 <!-- claude-kit: project instructions. Keep under 200 lines. Edit the <...> placeholders. -->
-# <App name>
+# Threat Intelligence Live Updates
 
-<One or two sentences: what the app does and for whom.>
+Shows the latest security threats and vulnerabilities from trustworthy sources as they happen, ranked by risk, with alerts when a user's assets are affected. Personal / learning use; intent lives in docs/MASTER.md.
 
 ## Stack (pin versions; check composer.lock if unsure)
-- PHP 8.3 (WSL2 / CI). Laravel 13.x. Pest 4 (Pest 5 needs PHP 8.4+). PHPStan 2 + Larastan 3. Pint. Rector 2 + rector-laravel.
+- PHP 8.4 (local: native Windows, 8.4.28). Laravel 13.x. Pest 5 (needs PHP 8.4+). PHPStan 2 + Larastan 3. Pint. Rector 2 + rector-laravel.
 - Front end: Livewire 4 starter kit (Blade + Alpine + Flux free components), Tailwind 4, Motion (vanilla `motion`, via `resources/js/motion.js`). Admin: <Filament, if added>.
 - Database: Supabase Postgres via the session pooler (5432, `DB_SSLMODE=require`, schema `laravel`); tests use SQLite in memory. Laravel migrations own the schema.
 - GitHub: <public> repo, CI `ci.yml` + `security.yml`, ruleset on main. Use `gh` for GitHub work; never merge PRs.
